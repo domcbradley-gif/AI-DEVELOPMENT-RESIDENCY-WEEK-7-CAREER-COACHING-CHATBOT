@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+// Ingest the O*NET 31.0 CSV database into Supabase.
+// Run from your machine (full network): `npm run ingest`
+import { createClient } from "@supabase/supabase-js";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import dotenv from "dotenv";
+dotenv.config({ path: ".env.local" });
+dotenv.config();
+
+const DATA = join(process.cwd(), "data", "db_31_0_csv");
+const SUPA_URL = process.env.SUPABASE_URL;
+const SUPA_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!SUPA_URL || !SUPA_KEY) {
+  console.error("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local");
+  process.exit(1);
+}
+if (!existsSync(DATA)) {
+  console.error(`Missing O*NET data at ${DATA}`);
+  console.error("Unzip db_31_0_csv.zip so the .csv files sit in ./data/db_31_0_csv/");
+  process.exit(1);
+}
+
+const supabase = createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false } });
+
+// --- robust CSV parser (handles quoted fields, commas, escaped quotes) -----
+function parseCsv(text) {
+  const rows = [];
+  let field = "", row = [], inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (c === "\r") { /* skip */ }
+      else field += c;
+    }
+  }
+  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function readCsv(file) {
+  const path = join(DATA, file);
+  if (!existsSync(path)) { console.warn(`(skip) ${file} not found`); return []; }
+  const rows = parseCsv(readFileSync(path, "utf8"));
+  if (rows.length === 0) return [];
+  const header = rows[0];
+  return rows.slice(1).filter((r) => r.length >= header.length).map((r) => {
+    const o = {};
+    header.forEach((h, i) => (o[h] = r[i]));
+    return o;
+  });
+}
+
+const SOC = "O*NET-SOC Code";
+const dedupe = (a) => [...new Set(a)];
+
+// group a value column by SOC code
+function group(rows, valueKey, filter) {
+  const m = new Map();
+  for (const r of rows) {
+    if (filter && !filter(r)) continue;
+    const k = r[SOC];
+    const v = r[valueKey];
+    if (!k || !v) continue;
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(v);
+  }
+  return m;
+}
+
+// collect important elements (Importance scale, value >= min), sorted desc
+function importantElements(rows, min, limit) {
+  const byCode = new Map();
+  for (const r of rows) {
+    if (r["Scale ID"] !== "IM") continue;
+    const val = parseFloat(r["Data Value"]);
+    if (!(val >= min)) continue;
+    const k = r[SOC];
+    if (!byCode.has(k)) byCode.set(k, []);
+    byCode.get(k).push({ name: r["Element Name"], val });
+  }
+  const out = new Map();
+  for (const [k, arr] of byCode) {
+    arr.sort((a, b) => b.val - a.val);
+    out.set(k, dedupe(arr.map((x) => x.name)).slice(0, limit));
+  }
+  return out;
+}
+
+async function main() {
+  console.log("Reading O*NET 31.0 CSVs...");
+  const occ = readCsv("occupation_data.csv");
+
+  // Tasks: Core first, then the rest.
+  const taskRows = readCsv("task_statements.csv");
+  taskRows.sort((a, b) => (a["Task Type"] === "Core" ? -1 : 1) - (b["Task Type"] === "Core" ? -1 : 1));
+  const tasks = group(taskRows, "Task");
+
+  const essential = readCsv("essential_skills.csv");
+  const transferable = readCsv("transferable_skills.csv");
+  const essSkills = importantElements(essential, 3.0, 12);
+  const transSkills = importantElements(transferable, 3.0, 8);
+
+  const knowledge = importantElements(readCsv("knowledge.csv"), 3.0, 10);
+  const altTitles = group(readCsv("sample_of_reported_titles.csv"), "Reported Job Title");
+  const jobZone = group(readCsv("job_zones.csv"), "Job Zone");
+
+  // Interests (RIASEC): top types by Occupational Interest score.
+  const interestRows = readCsv("career_interest_types.csv").filter((r) => r["Scale ID"] === "OI");
+  const interestsByCode = new Map();
+  for (const r of interestRows) {
+    const k = r[SOC];
+    if (!interestsByCode.has(k)) interestsByCode.set(k, []);
+    interestsByCode.get(k).push({ name: r["Element Name"], val: parseFloat(r["Data Value"]) });
+  }
+  const interests = new Map();
+  for (const [k, arr] of interestsByCode) {
+    arr.sort((a, b) => b.val - a.val);
+    interests.set(k, arr.slice(0, 3).map((x) => x.name));
+  }
+
+  // Job Zone -> education sentence.
+  const zoneRef = new Map();
+  for (const r of readCsv("job_zone_reference.csv")) {
+    zoneRef.set(r["Job Zone"], `${r["Name"]} ${r["Education"] ?? ""}`.trim());
+  }
+
+  const records = occ.map((o) => {
+    const code = o[SOC];
+    const t = dedupe(tasks.get(code) ?? []);
+    const sk = dedupe([...(essSkills.get(code) ?? []), ...(transSkills.get(code) ?? [])]);
+    const kn = knowledge.get(code) ?? [];
+    const at = dedupe(altTitles.get(code) ?? []);
+    const intr = interests.get(code) ?? [];
+    const zone = (jobZone.get(code) ?? [])[0];
+    const education = zone ? zoneRef.get(zone) ?? `Job Zone ${zone}` : undefined;
+    const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
+    return {
+      soc_code: code,
+      title: o.Title,
+      description: o.Description ?? "",
+      tasks: t,
+      skills: sk,
+      knowledge: kn,
+      interests: intr,
+      education,
+      alt_titles: at,
+      search_text,
+    };
+  });
+
+  console.log(`Upserting ${records.length} occupations...`);
+  for (let i = 0; i < records.length; i += 200) {
+    const batch = records.slice(i, i + 200);
+    const { error } = await supabase
+      .from("occupations")
+      .upsert(batch, { onConflict: "soc_code" });
+    if (error) { console.error("\n", error); process.exit(1); }
+    process.stdout.write(`\r  ${Math.min(i + 200, records.length)}/${records.length}`);
+  }
+  console.log("\nDone. Loaded O*NET core (tasks, skills, knowledge, interests, education, titles).");
+  console.log("Pay/outlook (BLS) and embeddings come next.");
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });
