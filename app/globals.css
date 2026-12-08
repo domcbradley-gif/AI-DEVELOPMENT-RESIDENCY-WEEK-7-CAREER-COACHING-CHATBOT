@@ -169,22 +169,36 @@ body {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 10px;
 }
 .example {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   text-align: left;
   width: 100%;
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--text);
-  padding: 13px 16px;
+  padding: 12px 14px;
   border-radius: var(--radius);
   cursor: pointer;
-  font-size: 1rem;
   font-family: inherit;
   transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+.example-cat {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+.example-q {
+  font-size: 0.95rem;
+  line-height: 1.35;
 }
 .example:hover {
   border-color: var(--primary);

@@ -17,10 +17,12 @@ type Msg = {
 };
 
 const EXAMPLES = [
-  "What does a UX designer do all day?",
-  "How much do registered nurses make?",
-  "What careers suit someone who likes working outdoors?",
-  "I'm changing careers — tell me about becoming an electrician.",
+  { cat: "Day-to-day", q: "What does a UX designer do all day?" },
+  { cat: "Pay", q: "How much do registered nurses make?" },
+  { cat: "Job outlook", q: "Is graphic design growing or shrinking?" },
+  { cat: "Skills & education", q: "What do I need to become an electrician?" },
+  { cat: "Compare roles", q: "Compare registered nurses and software developers" },
+  { cat: "What fits me", q: "What careers suit someone who likes working outdoors?" },
 ];
 
 // Minimal, dependency-free Markdown rendering for Quinn's answers: bold,
@@ -167,12 +169,16 @@ export default function Chat() {
       >
         {messages.length === 0 && !loading && (
           <div className="empty">
-            <p className="empty-lead">Not sure where to start? Try one of these:</p>
+            <p className="empty-lead">
+              Ask what a job involves, the skills and education, the pay, whether it&apos;s
+              growing, or how to break in &mdash; you can even compare two roles. Try one:
+            </p>
             <ul className="examples">
               {EXAMPLES.map((ex) => (
-                <li key={ex}>
-                  <button type="button" className="example" onClick={() => send(ex)}>
-                    {ex}
+                <li key={ex.q}>
+                  <button type="button" className="example" onClick={() => send(ex.q)}>
+                    <span className="example-cat">{ex.cat}</span>
+                    <span className="example-q">{ex.q}</span>
                   </button>
                 </li>
               ))}
