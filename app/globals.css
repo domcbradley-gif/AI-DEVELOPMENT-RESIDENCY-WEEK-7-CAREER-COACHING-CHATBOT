@@ -459,3 +459,19 @@ body {
   .bubble { max-width: 100%; }
   .brand-text h1 { font-size: 1.5rem; }
 }
+
+/* Side-by-side comparison */
+.compare {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.compare .factcard {
+  margin-top: 0;
+}
+@media (max-width: 560px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}

@@ -32,5 +32,6 @@ export type ChatResponse = {
   citations: Citation[];
   grounded: boolean;
   primary?: OccupationFacts;
+  comparison?: OccupationFacts[]; // two occupations for a side-by-side compare
   clarify?: string;
 };

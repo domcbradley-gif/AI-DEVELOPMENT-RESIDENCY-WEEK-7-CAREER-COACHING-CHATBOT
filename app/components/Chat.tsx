@@ -11,6 +11,7 @@ type Msg = {
   citations?: Citation[];
   grounded?: boolean;
   primary?: OccupationFacts;
+  comparison?: OccupationFacts[];
 };
 
 const EXAMPLES = [
@@ -107,6 +108,7 @@ export default function Chat() {
           citations: data.citations,
           grounded: data.grounded,
           primary: data.primary,
+          comparison: data.comparison,
         },
       ]);
     } catch {
@@ -159,7 +161,16 @@ export default function Chat() {
             <div className="bubble">
               <span className="who">{m.role === "user" ? "You" : "Quinn"}</span>
               <p className="text">{m.text}</p>
-              {m.role === "assistant" && m.primary && <FactCard facts={m.primary} />}
+              {m.role === "assistant" && m.comparison && m.comparison.length === 2 && (
+                <div className="compare">
+                  {m.comparison.map((f) => (
+                    <FactCard key={f.socCode} facts={f} />
+                  ))}
+                </div>
+              )}
+              {m.role === "assistant" && !m.comparison && m.primary && (
+                <FactCard facts={m.primary} />
+              )}
               {m.role === "assistant" && m.citations && m.citations.length > 0 && (
                 <div className="sources">
                   <span className="sources-label">
