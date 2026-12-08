@@ -1,11 +1,14 @@
 import Chat from "@/app/components/Chat";
+import OwlMark from "@/app/components/OwlMark";
 
 export default function Home() {
   return (
     <main className="page">
       <header className="site-header">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">Q</span>
+          <span className="brand-mark" aria-hidden="true">
+            <OwlMark size={34} />
+          </span>
           <div className="brand-text">
             <h1>Quinn</h1>
             <p className="tagline">your career coach</p>

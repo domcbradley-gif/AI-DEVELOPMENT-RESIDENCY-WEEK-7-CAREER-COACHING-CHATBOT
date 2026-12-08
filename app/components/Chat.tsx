@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { ChatResponse, Citation, OccupationFacts } from "@/lib/types";
+import OwlMark from "@/app/components/OwlMark";
 
 type Msg = {
   role: "user" | "assistant";
@@ -153,7 +154,7 @@ export default function Chat() {
         {messages.map((m, i) => (
           <div key={i} className={`msg msg-${m.role}`}>
             <div className={`avatar avatar-${m.role}`} aria-hidden="true">
-              {m.role === "user" ? "You" : "Q"}
+              {m.role === "user" ? "You" : <OwlMark size={26} />}
             </div>
             <div className="bubble">
               <span className="who">{m.role === "user" ? "You" : "Quinn"}</span>
@@ -180,7 +181,9 @@ export default function Chat() {
 
         {loading && (
           <div className="msg msg-assistant">
-            <div className="avatar avatar-assistant" aria-hidden="true">Q</div>
+            <div className="avatar avatar-assistant" aria-hidden="true">
+              <OwlMark size={26} />
+            </div>
             <div className="bubble">
               <span className="who">Quinn</span>
               <p className="typing" role="status" aria-label="Quinn is thinking">
