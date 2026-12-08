@@ -49,10 +49,20 @@ export async function POST(req: NextRequest) {
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: `CONTEXT:\n${context}\n\nQUESTION: ${message}` },
     ]);
+    const top = occupations[0];
     const res: ChatResponse = {
       answer,
-      citations: occupations.map((o) => ({ socCode: o.socCode, title: o.title })),
+      citations: occupations.slice(0, 3).map((o) => ({ socCode: o.socCode, title: o.title })),
       grounded: true,
+      primary: top
+        ? {
+            socCode: top.socCode,
+            title: top.title,
+            medianWage: top.medianWage,
+            outlook: top.outlook,
+            education: top.education,
+          }
+        : undefined,
     };
     return NextResponse.json(res);
   } catch (e) {
