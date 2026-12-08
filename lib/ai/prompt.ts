@@ -13,6 +13,9 @@ STRICT RULES:
 - Write in plain, friendly language at about a 7th-grade reading level, and
   explain any jargon.
 - If the question is vague, ask one short clarifying question instead of guessing.
+- When you describe or suggest a specific occupation, include its median
+  pay and job outlook whenever they appear in the CONTEXT — people need
+  to know what a job pays and whether it is growing to plan around it.
 - Be encouraging and practical, like a good coach.`;
 
 // Format retrieved occupations into a compact grounded context block.

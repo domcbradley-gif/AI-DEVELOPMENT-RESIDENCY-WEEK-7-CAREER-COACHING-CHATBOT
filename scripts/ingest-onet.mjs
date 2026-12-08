@@ -9,6 +9,7 @@ dotenv.config({ path: ".env.local" });
 dotenv.config();
 
 const DATA = join(process.cwd(), "data", "db_31_0_csv");
+const DATA_ROOT = join(process.cwd(), "data");
 const SUPA_URL = process.env.SUPABASE_URL;
 const SUPA_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -96,6 +97,41 @@ function importantElements(rows, min, limit) {
   return out;
 }
 
+// --- BLS pay & outlook (Employment Projections Table 1.2) ------------------
+function readBlsCsv() {
+  const path = join(DATA_ROOT, "bls_occupation.csv");
+  if (!existsSync(path)) {
+    console.warn("(skip) data/bls_occupation.csv not found \u2014 run convert-bls.py first");
+    return new Map();
+  }
+  const rows = parseCsv(readFileSync(path, "utf8"));
+  const header = rows[0];
+  const idx = (name) => header.indexOf(name);
+  const iCode = idx("soc_code"), iType = idx("occ_type"), iWage = idx("median_wage"),
+        iPct = idx("pct_change"), iEdu = idx("education");
+  const m = new Map();
+  for (const r of rows.slice(1)) {
+    const code = r[iCode];
+    if (!code) continue;
+    m.set(code, { type: r[iType] || "", wage: r[iWage] || "", pct: r[iPct] || "", edu: r[iEdu] || "" });
+  }
+  return m;
+}
+
+function outlookText(pct) {
+  if (pct === "" || pct == null) return undefined;
+  const p = parseFloat(pct);
+  if (Number.isNaN(p)) return undefined;
+  const sign = p > 0 ? "+" : "";
+  let label;
+  if (p >= 7) label = "much faster than average";
+  else if (p >= 4.5) label = "faster than average";
+  else if (p >= 1.5) label = "about as fast as average";
+  else if (p >= -1.0) label = "little or no change";
+  else label = "projected to decline";
+  return `${sign}${p}% projected change, 2025\u20132035 (${label}; the average across all U.S. jobs is +3.5%)`;
+}
+
 async function main() {
   console.log("Reading O*NET 31.0 CSVs...");
   const occ = readCsv("occupation_data.csv");
@@ -113,6 +149,7 @@ async function main() {
   const knowledge = importantElements(readCsv("knowledge.csv"), 3.0, 10);
   const altTitles = group(readCsv("sample_of_reported_titles.csv"), "Reported Job Title");
   const jobZone = group(readCsv("job_zones.csv"), "Job Zone");
+  const bls = readBlsCsv();
 
   // Interests (RIASEC): top types by Occupational Interest score.
   const interestRows = readCsv("career_interest_types.csv").filter((r) => r["Scale ID"] === "OI");
@@ -142,7 +179,11 @@ async function main() {
     const at = dedupe(altTitles.get(code) ?? []);
     const intr = interests.get(code) ?? [];
     const zone = (jobZone.get(code) ?? [])[0];
-    const education = zone ? zoneRef.get(zone) ?? `Job Zone ${zone}` : undefined;
+    const zoneEdu = zone ? zoneRef.get(zone) ?? `Job Zone ${zone}` : undefined;
+    const b = bls.get(code.split(".")[0]);
+    const median_wage = b && b.wage ? Number(b.wage) : undefined;
+    const outlook = b ? outlookText(b.pct) : undefined;
+    const education = b && b.edu ? b.edu : zoneEdu;
     const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
     return {
       soc_code: code,
@@ -153,6 +194,8 @@ async function main() {
       knowledge: kn,
       interests: intr,
       education,
+      median_wage,
+      outlook,
       alt_titles: at,
       search_text,
     };
@@ -167,8 +210,10 @@ async function main() {
     if (error) { console.error("\n", error); process.exit(1); }
     process.stdout.write(`\r  ${Math.min(i + 200, records.length)}/${records.length}`);
   }
-  console.log("\nDone. Loaded O*NET core (tasks, skills, knowledge, interests, education, titles).");
-  console.log("Pay/outlook (BLS) and embeddings come next.");
+  const withWage = records.filter((r) => r.median_wage != null).length;
+  const withOutlook = records.filter((r) => r.outlook != null).length;
+  console.log(`\nDone. ${records.length} occupations loaded.`);
+  console.log(`  with median wage: ${withWage}  |  with outlook: ${withOutlook}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
