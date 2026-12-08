@@ -108,12 +108,12 @@ function readBlsCsv() {
   const header = rows[0];
   const idx = (name) => header.indexOf(name);
   const iCode = idx("soc_code"), iType = idx("occ_type"), iWage = idx("median_wage"),
-        iPct = idx("pct_change"), iEdu = idx("education");
+        iPct = idx("pct_change"), iEdu = idx("education"), iExp = idx("experience");
   const m = new Map();
   for (const r of rows.slice(1)) {
     const code = r[iCode];
     if (!code) continue;
-    m.set(code, { type: r[iType] || "", wage: r[iWage] || "", pct: r[iPct] || "", edu: r[iEdu] || "" });
+    m.set(code, { type: r[iType] || "", wage: r[iWage] || "", pct: r[iPct] || "", edu: r[iEdu] || "", exp: r[iExp] || "" });
   }
   return m;
 }
@@ -184,6 +184,7 @@ async function main() {
     const median_wage = b && b.wage ? Number(b.wage) : undefined;
     const outlook = b ? outlookText(b.pct) : undefined;
     const education = b && b.edu ? b.edu : zoneEdu;
+    const experience = b && b.exp ? b.exp : undefined;
     const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
     return {
       soc_code: code,
@@ -194,6 +195,7 @@ async function main() {
       knowledge: kn,
       interests: intr,
       education,
+      experience,
       median_wage,
       outlook,
       alt_titles: at,

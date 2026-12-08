@@ -8,6 +8,7 @@ export type Occupation = {
   skills: string[];
   knowledge: string[];
   education?: string; // typical entry level (BLS, falling back to O*NET Job Zone)
+  experience?: string; // BLS work experience in a related occupation
   medianWage?: number; // BLS median annual wage
   outlook?: string; // BLS projected growth summary
   altTitles?: string[];
@@ -23,6 +24,7 @@ export type OccupationFacts = {
   medianWage?: number;
   outlook?: string;
   education?: string;
+  experience?: string;
 };
 
 // Every answer is grounded (built only from retrieved O*NET context) or an

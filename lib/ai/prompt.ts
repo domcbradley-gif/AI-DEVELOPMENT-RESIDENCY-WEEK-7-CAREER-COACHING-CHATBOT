@@ -44,6 +44,7 @@ export function buildContext(occupations: Occupation[]): string {
       if (o.skills?.length) parts.push(`SKILLS: ${o.skills.slice(0, 10).join("; ")}`);
       if (o.knowledge?.length) parts.push(`KNOWLEDGE: ${o.knowledge.slice(0, 8).join("; ")}`);
       if (o.education) parts.push(`EDUCATION: ${o.education}`);
+      if (o.experience) parts.push(`WORK EXPERIENCE TYPICALLY NEEDED: ${o.experience}`);
       if (o.medianWage) parts.push(`MEDIAN WAGE (BLS): $${o.medianWage.toLocaleString("en-US")}/yr`);
       if (o.outlook) parts.push(`OUTLOOK: ${o.outlook}`);
       return parts.join("\n");

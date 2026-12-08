@@ -1,4 +1,4 @@
-import Chat from "@/app/components/Chat";
+import Workspace from "@/app/components/Workspace";
 import OwlMark from "@/app/components/OwlMark";
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
           Grounded in O*NET + BLS data
         </p>
       </header>
-      <Chat />
+      <Workspace />
       <footer className="site-footer">
         <details className="data-note">
           <summary>How Quinn answers &mdash; and where the facts come from</summary>

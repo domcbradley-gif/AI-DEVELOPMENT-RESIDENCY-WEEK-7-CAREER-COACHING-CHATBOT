@@ -16,6 +16,7 @@ function facts(o: Occupation): OccupationFacts {
     medianWage: o.medianWage,
     outlook: o.outlook,
     education: o.education,
+    experience: o.experience,
   };
 }
 

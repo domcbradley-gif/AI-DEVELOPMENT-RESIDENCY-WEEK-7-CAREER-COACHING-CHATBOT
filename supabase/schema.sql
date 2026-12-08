@@ -11,6 +11,7 @@ create table if not exists occupations (
   knowledge    text[] default '{}',
   interests    text[] default '{}',
   education    text,
+  experience   text,
   median_wage  numeric,
   outlook      text,
   alt_titles   text[] default '{}',

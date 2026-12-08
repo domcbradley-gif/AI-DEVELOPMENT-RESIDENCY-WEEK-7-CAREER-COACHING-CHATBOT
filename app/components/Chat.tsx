@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { FormEvent } from "react";
 import type { ChatResponse, Citation, OccupationFacts } from "@/lib/types";
 import OwlMark from "@/app/components/OwlMark";
+import FactCard from "@/app/components/FactCard";
 
 type Msg = {
   role: "user" | "assistant";
@@ -21,19 +22,6 @@ const EXAMPLES = [
   "What careers suit someone who likes working outdoors?",
   "I'm changing careers — tell me about becoming an electrician.",
 ];
-
-// Pull a direction + concise label out of the BLS outlook sentence so the
-// fact card can colour it and keep it short.
-function parseOutlook(s?: string) {
-  if (!s) return null;
-  const m = s.match(/([+-]?\d+(?:\.\d+)?)%/);
-  const pct = m ? parseFloat(m[1]) : null;
-  const label = (s.match(/\(([^;)]+)/)?.[1] ?? "").trim();
-  let dir: "grow" | "flat" | "decline" = "flat";
-  if (pct != null) dir = pct >= 1.5 ? "grow" : pct <= -1 ? "decline" : "flat";
-  const pctStr = pct == null ? "" : `${pct > 0 ? "+" : ""}${pct}%`;
-  return { pctStr, label, dir };
-}
 
 // Minimal, dependency-free Markdown rendering for Quinn's answers: bold,
 // headings, and bullet / numbered lists. Plain text otherwise.
@@ -113,48 +101,6 @@ function MarkdownLite({ text }: { text: string }) {
   flushPara();
   flushList();
   return <div className="answer">{blocks}</div>;
-}
-
-function FactCard({ facts }: { facts: OccupationFacts }) {
-  const hasWage = typeof facts.medianWage === "number";
-  const ol = parseOutlook(facts.outlook);
-  const hasEdu = !!facts.education;
-  if (!hasWage && !ol && !hasEdu) return null;
-
-  return (
-    <section className="factcard" aria-label={`Key facts for ${facts.title}`}>
-      <h3 className="factcard-title">
-        {facts.title} <span className="soc">SOC {facts.socCode}</span>
-      </h3>
-      <dl className="facts">
-        {hasWage && (
-          <div className="fact">
-            <dt>Median pay</dt>
-            <dd className="pay">
-              ${facts.medianWage!.toLocaleString("en-US")}
-              <span className="unit"> / year</span>
-            </dd>
-          </div>
-        )}
-        {ol && (
-          <div className="fact">
-            <dt>Job outlook</dt>
-            <dd>
-              <span className={`pill pill-${ol.dir}`}>{ol.pctStr || ol.label}</span>
-              {ol.label && <span className="outlook-label">{ol.label} · by 2035</span>}
-            </dd>
-          </div>
-        )}
-        {hasEdu && (
-          <div className="fact">
-            <dt>Typical education</dt>
-            <dd>{facts.education}</dd>
-          </div>
-        )}
-      </dl>
-      <p className="factcard-note">U.S. Bureau of Labor Statistics, 2025–35 projections</p>
-    </section>
-  );
 }
 
 export default function Chat() {

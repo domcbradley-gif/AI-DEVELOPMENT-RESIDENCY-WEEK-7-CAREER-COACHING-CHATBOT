@@ -98,6 +98,7 @@ function mapRows(data: unknown): Occupation[] {
     skills: (row.skills as string[]) ?? [],
     knowledge: (row.knowledge as string[]) ?? [],
     education: (row.education as string) ?? undefined,
+    experience: (row.experience as string) ?? undefined,
     medianWage: (row.median_wage as number) ?? undefined,
     outlook: (row.outlook as string) ?? undefined,
     altTitles: (row.alt_titles as string[]) ?? [],

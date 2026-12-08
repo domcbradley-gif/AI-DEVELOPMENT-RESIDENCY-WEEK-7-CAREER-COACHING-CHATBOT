@@ -33,6 +33,7 @@ c_type = col("Occupation type")
 c_pct  = col("change, percent")
 c_wage = col("Median annual wage")
 c_edu  = col("Typical education")
+c_exp  = col("Work experience")
 
 if c_code is None or c_wage is None or c_pct is None:
     sys.exit(f"Missing expected columns. Found header: {header}")
@@ -55,11 +56,13 @@ for i in range(hdr_idx + 1, len(raw)):
     pct  = num(r[c_pct]) if c_pct < len(r) else ""
     edu  = str(r[c_edu]).strip() if c_edu is not None and c_edu < len(r) else ""
     if edu in ("nan", "—", "-"): edu = ""
-    rows.append([code, occ_type, wage, pct, edu])
+    exp  = str(r[c_exp]).strip() if c_exp is not None and c_exp < len(r) else ""
+    if exp in ("nan", "—", "-"): exp = ""
+    rows.append([code, occ_type, wage, pct, edu, exp])
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["soc_code", "occ_type", "median_wage", "pct_change", "education"])
+    w.writerow(["soc_code", "occ_type", "median_wage", "pct_change", "education", "experience"])
     w.writerows(rows)
 
 print(f"Wrote {len(rows)} rows to {OUT}")
