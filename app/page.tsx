@@ -16,7 +16,7 @@ export default function Home() {
           and whether it&apos;s growing. I answer only from U.S. Department of Labor
           data, and I always tell you which job I&apos;m looking at.
         </p>
-        <p className="grounding" aria-label="Quinn answers only from government data">
+        <p className="grounding">
           <span className="dot" aria-hidden="true" />
           Grounded in O*NET + BLS data
         </p>

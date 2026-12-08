@@ -14,10 +14,11 @@
   --primary-strong: #6b32d6; /* buttons needing white text (AA) */
   --on-primary: #ffffff;
 
-  --accent: #f2684b;      /* warm coral: Quinn identity */
+  --accent: #f2684b;      /* warm coral: fills, avatar */
+  --accent-text: #c2410c; /* deep coral for text (AA on white) */
   --link: #3b52ff;
 
-  --grow: #15803d;     --grow-bg: #e6f5ec;      /* growing */
+  --grow: #0f5132;     --grow-bg: #e6f5ec;      /* growing */
   --decline: #b42318;  --decline-bg: #fbebe9;   /* shrinking */
   --flat: #596378;     --flat-bg: #f1eff5;      /* little change */
 
@@ -40,6 +41,7 @@
     --on-primary: #161320;
 
     --accent: #ff8366;
+    --accent-text: #ff9980;
     --link: #93a3ff;
 
     --grow: #5ad18a;     --grow-bg: #16351f;
@@ -242,7 +244,7 @@ body {
   margin-bottom: 4px;
 }
 .msg-assistant .who {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .text {
   margin: 0;
