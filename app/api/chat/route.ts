@@ -3,6 +3,7 @@ import { retrieveOccupations } from "@/lib/onet/retrieval";
 import { buildContext, SYSTEM_PROMPT } from "@/lib/ai/prompt";
 import { callModel, isModelReady } from "@/lib/ai/openrouter";
 import { isDataLayerReady } from "@/lib/supabase";
+import { matchTechFleetRole, buildTechFleetContext, TECHFLEET_SOURCE } from "@/lib/onet/techfleet";
 import type { ChatResponse, Occupation, OccupationFacts } from "@/lib/types";
 
 // The service layer: the only place the model and data are reached.
@@ -100,15 +101,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(res);
     }
 
-    const context = buildContext(occupations);
+    const tfRole = matchTechFleetRole(message);
+    let context = buildContext(occupations);
+    if (tfRole) context += `\n\n---\n\n${buildTechFleetContext(tfRole)}`;
     const answer = await callModel([
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: `CONTEXT:\n${context}\n\nQUESTION: ${message}` },
     ]);
     const top = occupations[0];
+    const citations = occupations
+      .slice(0, 3)
+      .map((o) => ({ socCode: o.socCode, title: o.title }));
+    if (tfRole) citations.push({ socCode: "", title: TECHFLEET_SOURCE });
     const res: ChatResponse = {
       answer,
-      citations: occupations.slice(0, 3).map((o) => ({ socCode: o.socCode, title: o.title })),
+      citations,
       grounded: true,
       primary: top ? facts(top) : undefined,
     };

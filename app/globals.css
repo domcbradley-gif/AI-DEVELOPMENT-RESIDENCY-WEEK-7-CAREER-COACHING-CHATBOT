@@ -475,3 +475,35 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* "How Quinn answers" data note */
+.data-note summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+.data-note summary:hover {
+  color: var(--primary);
+}
+.data-note p,
+.data-note li {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.data-note p {
+  margin: 10px 0;
+  max-width: 64ch;
+}
+.data-note ul {
+  margin: 10px 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 64ch;
+}
+.data-note b {
+  color: var(--text);
+}

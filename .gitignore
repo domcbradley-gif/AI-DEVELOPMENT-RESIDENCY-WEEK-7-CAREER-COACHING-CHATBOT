@@ -44,5 +44,6 @@ next-env.d.ts
 !.env.example
 
 # O*NET data (downloaded separately; see README)
-data/
+# O*NET CSV source only (kept out of git); lib/data stays tracked
+/data/
 *.zip

@@ -1,0 +1,950 @@
+{
+  "source": "Tech Fleet — Skills & Practices Framework (v1)",
+  "sourceUrl": "https://github.com/techfleetworks/skills-and-practices-framework",
+  "license": "See repository (CC-BY-style); used as an internal grounded data layer.",
+  "roles": [
+    {
+      "slug": "ux-designer",
+      "name": "UX Designer",
+      "socCode": "15-1255.00",
+      "description": "A UX Designer shapes how a product looks, feels, and works for the people who use it. Most days you take fuzzy ideas and turn them into screens and flows that feel simple and clear. You sketch, try layouts, and put your work in front of others to get feedback, always asking whether it makes sense for a real person. It is a blend of creative and practical work, and you do it shoulder to shoulder with researchers, writers, and engineers.",
+      "otherTitles": [
+        "Product Designer",
+        "Interaction Designer",
+        "UI/UX Designer",
+        "Experience Designer",
+        "Digital Product Designer"
+      ],
+      "foundationalSkills": [
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Interaction Design",
+        "Information Architecture",
+        "Gestalt Principles",
+        "Design Patterns",
+        "Prototyping",
+        "Information Hierarchy",
+        "Information Visualization"
+      ],
+      "skills": [
+        "Interviewing",
+        "Survey Design",
+        "Usability Testing",
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Affinity Mapping",
+        "Interaction Design",
+        "Information Architecture",
+        "Customer Experience Strategy",
+        "Motor-Based Accessibility",
+        "Gestalt Principles"
+      ],
+      "tools": [
+        "Figma",
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Dovetail",
+        "Trello",
+        "Maze.co",
+        "Optimal Workshop",
+        "Spreadsheet Tools",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Logo and Brand Assets",
+        "User Journey Map",
+        "Storyboard",
+        "Sketches",
+        "Customer Experience Diagram",
+        "SEO Strategy",
+        "Strategy Definition",
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "specializations": [
+        "Interaction Design",
+        "Information Architecture",
+        "Service Design",
+        "Customer Experience Design",
+        "Search Engine Optimization",
+        "UX Strategy"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Experiment Design",
+          "Vision Formation",
+          "Customer Experience Strategy",
+          "Storytelling",
+          "Heuristics",
+          "Design Thinking",
+          "Buy-in Generation"
+        ],
+        "training": "You already research well, so aim your energy at speed and application. Learn usability testing and how to choose a method quickly for the question at hand. Pick up Dovetail and Maze to run and analyze studies the way product teams do. Practice turning a study into a short, decision-ready summary instead of a full report. Learn an agile method like Lean UX to feel the faster rhythm. Lean on the rigor you already have",
+        "foundationalToBuild": [
+          "Research Facilitation",
+          "Experiment Design",
+          "Research Analysis",
+          "Heuristics",
+          "UX Research Method Selection",
+          "Agile UX",
+          "Advocacy",
+          "Attention to Detail",
+          "Critical Thinking",
+          "Logical Thinking"
+        ],
+        "toolsToLearn": [
+          "Figma",
+          "Notion",
+          "Figjam",
+          "Zoom",
+          "Dovetail",
+          "Trello",
+          "Maze.co",
+          "Optimal Workshop"
+        ],
+        "dayInLife": "On a cross-functional team, your day revolves around understanding users. You carry out and see through the research itself: planning studies, recruiting and interviewing people, running usability tests and surveys, and making sense of it all through analysis and heuristics. You turn that into research reports, affinity maps, journey maps, and clear findings the team can act on. Beyond the work you own, you are consulted across almost everything "
+      }
+    },
+    {
+      "slug": "ui-designer",
+      "name": "UI Designer",
+      "socCode": "15-1255.00",
+      "description": "A UI Designer focuses on the look and polish of a product, the part people actually see and touch. You choose colors, type, spacing, and the small details that make a screen feel clean and easy to use. A lot of the job is making things consistent, so every button and page feels like it belongs together. You care about craft, and you enjoy the moment a rough design turns into something that looks and feels finished.",
+      "otherTitles": [
+        "Visual Designer",
+        "User Interface Designer",
+        "Product Designer",
+        "Digital Designer"
+      ],
+      "foundationalSkills": [
+        "Interaction Design",
+        "Information Architecture",
+        "Gestalt Principles",
+        "Design Patterns",
+        "Prototyping",
+        "Information Hierarchy",
+        "Information Visualization",
+        "Mental Models",
+        "Icon Design",
+        "Heuristics"
+      ],
+      "skills": [
+        "Interaction Design",
+        "Information Architecture",
+        "Customer Experience Strategy",
+        "Motor-Based Accessibility",
+        "Gestalt Principles",
+        "Design Patterns",
+        "Prototyping",
+        "Information Hierarchy",
+        "Typography",
+        "Graphic Design",
+        "Information Visualization",
+        "Mental Models"
+      ],
+      "tools": [
+        "Figma",
+        "Notion",
+        "Figjam",
+        "Spreadsheet Tools",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Logo and Brand Assets",
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes",
+        "UI Development Specifications",
+        "Design Annotation",
+        "Design System",
+        "Sitemap",
+        "Taxonomy",
+        "Component Library"
+      ],
+      "specializations": [
+        "Interaction Design",
+        "Information Architecture",
+        "Service Design",
+        "Customer Experience Design",
+        "Search Engine Optimization",
+        "UX Strategy"
+      ],
+      "transition": null
+    },
+    {
+      "slug": "ux-researcher",
+      "name": "UX Researcher",
+      "socCode": "15-1255.00",
+      "description": "A UX Researcher is the team's connection to real users. Your job is to answer questions like what people actually need and whether something works for them. You talk to users, run tests, and look for patterns, then share what you learned so the team can make better choices. It suits people who are curious, like listening more than talking, and enjoy turning messy human behavior into clear insights.",
+      "otherTitles": [
+        "User Researcher",
+        "Design Researcher",
+        "User Experience Researcher",
+        "Insights Researcher"
+      ],
+      "foundationalSkills": [
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Heuristics",
+        "UX Research Method Selection",
+        "Agile UX",
+        "Advocacy",
+        "Attention to Detail",
+        "Critical Thinking",
+        "Logical Thinking"
+      ],
+      "skills": [
+        "Interviewing",
+        "Survey Design",
+        "Usability Testing",
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Affinity Mapping",
+        "Motor-Based Accessibility",
+        "Contextual Inquiries",
+        "Mental Models",
+        "Storytelling",
+        "Ethnography"
+      ],
+      "tools": [
+        "Figma",
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Dovetail",
+        "Trello",
+        "Maze.co",
+        "Optimal Workshop",
+        "Spreadsheet Tools",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "User Journey Map",
+        "Storyboard",
+        "Sketches",
+        "Customer Experience Diagram",
+        "SEO Strategy",
+        "Strategy Definition",
+        "Competitive Analysis",
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "specializations": [
+        "Qualitative UX Research",
+        "Quantitative UX Research",
+        "UX Strategy"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Interaction Design",
+          "Information Architecture"
+        ],
+        "training": "Your research and writing are strong, so aim early energy at the craft you will own. Start with Interaction Design and Information Architecture, the least familiar skills. Practice on the real work, drafting a small brand identity or content inventory rather than reading about it. Since you see this work through to done, learn to shape a full Editorial Style Guide, beyond a single paragraph. Pick up Figma and FigJam ",
+        "foundationalToBuild": [
+          "Interaction Design",
+          "Information Architecture",
+          "Gestalt Principles",
+          "Information Hierarchy",
+          "Information Visualization",
+          "Heuristics",
+          "Agile UX",
+          "Advocacy",
+          "Attention to Detail",
+          "Critical Thinking"
+        ],
+        "toolsToLearn": [
+          "Figma",
+          "Notion",
+          "Figjam",
+          "Spreadsheet Tools",
+          "Presentation Tools"
+        ],
+        "dayInLife": "On a cross-functional team, your day centers on the words and brand of the product. You carry out and see through the core content work: shaping brand identity, taking stock of the product's content in a content inventory, and writing the copy that guides people, from headlines down to the small microcopy on a button. Around that, you are pulled into a wide slice of the team's work as an advisor. You sit in on research sessions and design reviews"
+      }
+    },
+    {
+      "slug": "product-designer",
+      "name": "Product Designer",
+      "socCode": "15-1255.00",
+      "description": "A Product Designer is a generalist who blends research, UX, and UI to solve whole problems, not just one slice. One day you might be talking to users, the next sketching flows or polishing a screen. You care about both how something works and how it feels, and you stay close to the goal of the product the whole way through. It is a good fit if you like variety and enjoy carrying an idea from first question to finished design.",
+      "otherTitles": [
+        "UX Designer",
+        "UX/UI Designer",
+        "Digital Product Designer",
+        "Product Design Lead"
+      ],
+      "foundationalSkills": [
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Problem Statements",
+        "Vision Formation",
+        "Backlog Management",
+        "Kanban Board Management",
+        "Requirements Management",
+        "User Stories",
+        "Interaction Design"
+      ],
+      "skills": [
+        "Interviewing",
+        "Survey Design",
+        "Usability Testing",
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Affinity Mapping",
+        "Problem Statements",
+        "Vision Formation",
+        "Backlog Management",
+        "Kanban Board Management",
+        "Requirements Management"
+      ],
+      "tools": [
+        "Figma",
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Dovetail",
+        "Trello",
+        "Maze.co",
+        "Optimal Workshop",
+        "Lettucemeet",
+        "Spreadsheet Tools"
+      ],
+      "deliverables": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria",
+        "User Story Statements",
+        "Behavior-Driven Development Scenarios",
+        "Task Flows",
+        "Use Case Scenarios",
+        "Use Case Diagrams",
+        "Project Hand-off",
+        "Statement of Work"
+      ],
+      "specializations": [
+        "Qualitative UX Research",
+        "Quantitative UX Research",
+        "UX Strategy"
+      ],
+      "transition": null
+    },
+    {
+      "slug": "ux-writer",
+      "name": "UX Writer",
+      "socCode": "27-3042.00",
+      "description": "A UX Writer crafts the words inside a product: the buttons, labels, messages, and instructions that guide people along. It sounds small, but the right words can make something feel simple, and the wrong ones can leave people lost. You think hard about tone and clarity, and you cut anything that confuses. It fits people who love language and care about making things easy to understand.",
+      "otherTitles": [
+        "Content Designer",
+        "UX Content Strategist",
+        "Content Strategist",
+        "Product Writer"
+      ],
+      "foundationalSkills": [
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Interaction Design",
+        "Information Architecture",
+        "Gestalt Principles",
+        "Information Hierarchy",
+        "Information Visualization",
+        "Heuristics",
+        "UX Research Method Selection"
+      ],
+      "skills": [
+        "Interviewing",
+        "Survey Design",
+        "Usability Testing",
+        "Research Facilitation",
+        "Experiment Design",
+        "Research Analysis",
+        "Affinity Mapping",
+        "Branding",
+        "Information Architecture",
+        "Motor-Based Accessibility",
+        "Contextual Inquiries",
+        "Mental Models"
+      ],
+      "tools": [
+        "Figma",
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Dovetail",
+        "Trello",
+        "Maze.co",
+        "Optimal Workshop",
+        "Spreadsheet Tools",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Editorial Style Guide",
+        "Brand Identity",
+        "Copywriting Document",
+        "Microcopy",
+        "Brand Archetypes",
+        "Content Inventory",
+        "Content Outline",
+        "Logo and Brand Assets",
+        "User Journey Map",
+        "Storyboard"
+      ],
+      "specializations": [
+        "Content Strategy",
+        "Branding",
+        "Search Engine Optimization",
+        "AI User Experience"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Vision Formation",
+          "Interaction Design",
+          "Information Architecture",
+          "Customer Experience Strategy",
+          "Storytelling",
+          "Design Thinking",
+          "Buy-in Generation"
+        ],
+        "training": "Point your structured thinking at the making side. Start with Information Architecture, which rewards organizing complex material, then Interaction Design. Learn wireframing and prototyping in Figma on a real screen. Study a few strong design systems to see how the pieces fit. Learn Lean UX for the team rhythm. Lean on your writing to keep interfaces clear while the visual craft grows.",
+        "foundationalToBuild": [
+          "Interaction Design",
+          "Information Architecture",
+          "Gestalt Principles",
+          "Design Patterns",
+          "Prototyping",
+          "Information Hierarchy",
+          "Information Visualization",
+          "Mental Models",
+          "Heuristics",
+          "Agile UX"
+        ],
+        "toolsToLearn": [
+          "Figma",
+          "Notion",
+          "Figjam",
+          "Spreadsheet Tools",
+          "Presentation Tools"
+        ],
+        "dayInLife": "On a cross-functional team, your day is spent designing the screens and flows people use. You carry out and see through the making: wireframing layouts, building UI components and kits, developing information architecture, and turning ideas into clickable prototypes, with annotations that tell developers how it should behave. Beyond the screens you own, you are consulted across the team's work, weighing in on research, requirements, content, and "
+      }
+    },
+    {
+      "slug": "project-manager",
+      "name": "Project Manager",
+      "socCode": "13-1082.00",
+      "description": "A Project Manager keeps the work organized and moving. You track what needs to happen, help the team stay on schedule, and clear roadblocks before they slow people down. A lot of the job is communication, making sure everyone knows the plan and nothing important falls through the cracks. It suits people who like structure, enjoy helping others do their best work, and stay calm when things get busy.",
+      "otherTitles": [
+        "Delivery Manager",
+        "Project Lead",
+        "Program Coordinator",
+        "Technical Project Manager"
+      ],
+      "foundationalSkills": [
+        "Kanban Board Management",
+        "Agile Coaching",
+        "Agile Method Selection",
+        "Project Management",
+        "Meeting Facilitation",
+        "Process Management",
+        "Advocacy",
+        "Building Influence",
+        "Buy-in Generation",
+        "Attention to Detail"
+      ],
+      "skills": [
+        "Kanban Board Management",
+        "Public Speaking",
+        "Prioritization",
+        "AI Prompting",
+        "Negotiation",
+        "Agile Method Selection",
+        "Project Management",
+        "Meeting Facilitation",
+        "Agile UX",
+        "Executive Summaries",
+        "Presentation",
+        "Workshop Facilitation"
+      ],
+      "tools": [
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Trello",
+        "Lettucemeet",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Statement of Work",
+        "Gantt Chart",
+        "Roadmap",
+        "Project Plan",
+        "Risk Analysis",
+        "Meeting Agendas",
+        "Working Agreements",
+        "RACI Charts",
+        "Kanban Board Statuses",
+        "Team Process Map"
+      ],
+      "specializations": [
+        "Product Operations",
+        "AI User Experience",
+        "Growth Product Management"
+      ],
+      "transition": null
+    },
+    {
+      "slug": "engineer",
+      "name": "Engineer",
+      "socCode": "15-1252.00",
+      "description": "An Engineer builds the product, turning designs and ideas into working software. You write code, solve technical puzzles, and make sure things actually run the way they should. Much of the day is problem-solving: breaking a big challenge into small pieces and getting each one working. It fits people who like logic, enjoy building things, and feel real satisfaction when something they made finally works.",
+      "otherTitles": [
+        "Software Engineer",
+        "Developer",
+        "Software Developer",
+        "Full Stack Engineer",
+        "Front-End or Back-End Engineer"
+      ],
+      "foundationalSkills": [
+        "Behavior Driven Development (BDD) Scenarios",
+        "Object-oriented Programming Languages",
+        "Algorithm Design",
+        "Command Line Scripting Languages",
+        "Network Architecture",
+        "Information Security",
+        "Database Architecture",
+        "Database Management",
+        "API's",
+        "Database Queries"
+      ],
+      "skills": [
+        "Behavior Driven Development (BDD) Scenarios",
+        "Velocity Measurement",
+        "Prioritization",
+        "AI Prompting",
+        "Data Analysis",
+        "Object-oriented Programming Languages",
+        "Algorithm Design",
+        "Command Line Scripting Languages",
+        "Network Architecture",
+        "Information Security",
+        "Database Architecture",
+        "Database Management"
+      ],
+      "tools": [
+        "Notion",
+        "Figjam",
+        "Spreadsheet Tools",
+        "GitHub"
+      ],
+      "deliverables": [
+        "Code",
+        "Entity Relationship Diagrams",
+        "Coding Documentation",
+        "Database Architecture",
+        "API LIbrary",
+        "Smart Contracts",
+        "System Architecture Diagram",
+        "Microservices Architecture",
+        "Network Architecture",
+        "Technical Architecture Specifications"
+      ],
+      "specializations": [
+        "Front-End Developer",
+        "Back-end Developer",
+        "Full Stack Developer",
+        "Web3 Developer"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Requirements Management",
+          "Object-oriented Programming Languages",
+          "Network Architecture",
+          "Information Security",
+          "Use Case Scenarios",
+          "QA Test Plan Creation"
+        ],
+        "training": "Expect this to take real time, and lean on your logical mind. Start by learning one object-oriented language well and the fundamentals of programming. Add databases and REST APIs next, then technical architecture. Layer in security basics and QA testing as you go. Learn Git and GitHub early, since all your work lives there. Learn Scrum for the team rhythm. Your research rigor is a genuine asset; programming rewards c",
+        "foundationalToBuild": [
+          "Behavior Driven Development (BDD) Scenarios",
+          "Object-oriented Programming Languages",
+          "Algorithm Design",
+          "Command Line Scripting Languages",
+          "Network Architecture",
+          "Information Security",
+          "Database Architecture",
+          "Database Management",
+          "API's",
+          "Database Queries"
+        ],
+        "toolsToLearn": [
+          "Notion",
+          "Figjam",
+          "Spreadsheet Tools",
+          "GitHub"
+        ],
+        "dayInLife": "On a cross-functional team, your day is spent building and maintaining the software itself. You carry out and own the engineering: writing server-side and front-end code, creating databases and REST APIs, shaping technical architecture, and handling security work like threat modeling and audits, then testing your work and deploying it. You produce code, architecture diagrams, an API library, and QA test plans, all versioned in GitHub. You are con"
+      }
+    },
+    {
+      "slug": "product-owner",
+      "name": "Product Owner",
+      "socCode": "13-1082.00",
+      "description": "A Product Owner decides what the team should build next and in what order. You take a long list of possible work and turn it into a clear, prioritized plan the team can act on. A lot of the job is saying this first, that later, and explaining why. It suits people who like making decisions, can balance many voices, and enjoy owning the details of getting a product delivered.",
+      "otherTitles": [
+        "Backlog Owner",
+        "Technical Product Owner",
+        "Associate Product Manager",
+        "Product Lead"
+      ],
+      "foundationalSkills": [
+        "Problem Statements",
+        "Vision Formation",
+        "Backlog Management",
+        "Kanban Board Management",
+        "Requirements Management",
+        "Customer Experience Strategy",
+        "Storytelling",
+        "Epic and Feature Management",
+        "Agile Coaching",
+        "Agile Method Selection"
+      ],
+      "skills": [
+        "Problem Statements",
+        "Vision Formation",
+        "Backlog Management",
+        "Kanban Board Management",
+        "Storytelling",
+        "Epic and Feature Management",
+        "Agile Coaching",
+        "Public Speaking",
+        "Prioritization",
+        "AI Prompting",
+        "Data Analysis",
+        "Negotiation"
+      ],
+      "tools": [
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Trello",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Personal Growth Roadmap",
+        "Working Agreements",
+        "RACI Charts",
+        "Kanban Board Statuses",
+        "Team Process Map",
+        "Psychological Safety Plan",
+        "Agile Method",
+        "Team Charter",
+        "Burn Down Chart",
+        "Refined Backlog"
+      ],
+      "specializations": [
+        "Product Operations",
+        "Growth Product Management"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Vision Formation",
+          "Backlog Management",
+          "Kanban Board Management",
+          "Requirements Management",
+          "Epic and Feature Management"
+        ],
+        "training": "Start with Vision Formation and Backlog Management, the first steps and the core of the role. Learn to write and order a backlog, and to run sprint planning. Practice turning a big goal into scoped features and priorities. Since you are accountable for delivery, learn enough about acceptance criteria and QA to know when work is truly done. Pick up Notion and Trello, and learn Scrum. Lean on your analytical framing wh",
+        "foundationalToBuild": [
+          "Problem Statements",
+          "Vision Formation",
+          "Backlog Management",
+          "Kanban Board Management",
+          "Requirements Management",
+          "Customer Experience Strategy",
+          "Epic and Feature Management",
+          "Meeting Facilitation",
+          "Advocacy",
+          "Attention to Detail"
+        ],
+        "toolsToLearn": [
+          "Notion",
+          "Figjam",
+          "Zoom",
+          "Trello",
+          "Presentation Tools"
+        ],
+        "dayInLife": "On a cross-functional team, your day is about deciding what the team builds next and in what order. You carry out the ownership work: defining feature vision and scope, planning sprints, setting priorities, maintaining the product backlog and roadmap, and keeping an eye on competitors. You are accountable for a wide slice of delivery, from problem definition and user stories through QA, acceptance testing, and the sprint demo, making sure what sh"
+      }
+    },
+    {
+      "slug": "product-manager",
+      "name": "Product Manager",
+      "socCode": "13-1082.00",
+      "description": "A Product Manager sets the direction for a product, the what and the why behind the work. You spend time understanding users and the business, choosing which problems are worth solving, and rallying the team around a shared goal. You do not do all the work yourself; you help everyone pull in the same direction. It fits people who like strategy, enjoy connecting people, business, and technology, and are comfortable with a good deal of ambiguity.",
+      "otherTitles": [
+        "Associate Product Manager",
+        "Senior Product Manager",
+        "Group Product Manager",
+        "Growth Product Manager"
+      ],
+      "foundationalSkills": [
+        "Interviewing",
+        "Vision Formation",
+        "Backlog Management",
+        "Go-to-Market Strategy",
+        "Design Patterns",
+        "Release Management",
+        "Project Management",
+        "Meeting Facilitation",
+        "Advocacy",
+        "Building Influence"
+      ],
+      "skills": [
+        "Vision Formation",
+        "Go-to-Market Strategy",
+        "Storytelling",
+        "Release Management",
+        "Public Speaking",
+        "Prioritization",
+        "AI Prompting",
+        "Data Analysis",
+        "Negotiation",
+        "Meeting Facilitation",
+        "Product-Market Fit",
+        "Presentation"
+      ],
+      "tools": [
+        "Notion",
+        "Figjam",
+        "Trello",
+        "Lettucemeet",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Vision Boards",
+        "Epics and Features",
+        "Release-level Scope",
+        "Competitive Analysis",
+        "Market Research Analysis",
+        "User Journey Map",
+        "User Personas",
+        "Proto Personas",
+        "Buyer Personas",
+        "Business Plan"
+      ],
+      "specializations": [
+        "Growth Product Management"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Vision Formation",
+          "Backlog Management",
+          "Kanban Board Management",
+          "Requirements Management",
+          "Go-to-Market Strategy",
+          "Epic and Feature Management",
+          "Agile Method Selection"
+        ],
+        "training": "Start with Vision Formation and Backlog Management, then add Go-to-Market Strategy and Product-Market Fit, the business muscles academia does not build. Practice turning a big idea into a vision, a roadmap, and prioritized work. Because you are accountable across delivery, learn enough of requirements, design, and QA to steer the whole. Pick up Notion and Trello, and learn Scrum. Lean on your analysis while the marke",
+        "foundationalToBuild": [
+          "Interviewing",
+          "Problem Statements",
+          "Vision Formation",
+          "Backlog Management",
+          "Kanban Board Management",
+          "Requirements Management",
+          "User Stories",
+          "Go-to-Market Strategy",
+          "Customer Experience Strategy",
+          "Design Patterns"
+        ],
+        "toolsToLearn": [
+          "Notion",
+          "Figjam",
+          "Zoom",
+          "Trello",
+          "Presentation Tools"
+        ],
+        "dayInLife": "On a cross-functional team, your day is about steering a product: what to build, why, and how it wins. You carry out the strategic and planning work: shaping product vision and go-to-market strategy, defining feature vision and scope, framing problems, setting priorities and the roadmap, running kickoff and sprint planning, researching the market, and positioning the product. Because product management wears many hats, you are accountable for a v"
+      }
+    },
+    {
+      "slug": "business-analyst",
+      "name": "Business Analyst",
+      "socCode": "13-1111.00",
+      "description": "A Business Analyst is the bridge between what people need and what the team builds. You dig into problems, ask a lot of questions, and turn vague requests into clear requirements everyone can understand. Much of the work is listening, mapping how things work today, and spelling out what should happen next. It fits people who like detail, enjoy untangling messy problems, and are good at translating between different groups.",
+      "otherTitles": [
+        "Systems Analyst",
+        "Requirements Analyst",
+        "Product Analyst",
+        "Business Systems Analyst"
+      ],
+      "foundationalSkills": [
+        "Vision Formation",
+        "Requirements Management",
+        "User Stories",
+        "Behavior Driven Development (BDD) Scenarios",
+        "Meeting Facilitation",
+        "Advocacy",
+        "Attention to Detail",
+        "Critical Thinking",
+        "Logical Thinking",
+        "Problem-Solving"
+      ],
+      "skills": [
+        "Problem Statements",
+        "Requirements Management",
+        "User Stories",
+        "Behavior Driven Development (BDD) Scenarios",
+        "Storytelling",
+        "Public Speaking",
+        "Prioritization",
+        "AI Prompting",
+        "Data Analysis",
+        "Negotiation",
+        "Assumption Formation",
+        "Meeting Facilitation"
+      ],
+      "tools": [
+        "Notion",
+        "Figjam",
+        "Trello",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria",
+        "User Story Statements",
+        "Behavior-Driven Development Scenarios",
+        "Task Flows",
+        "Use Case Scenarios",
+        "Use Case Diagrams",
+        "Project Hand-off",
+        "Statement of Work"
+      ],
+      "specializations": [],
+      "transition": {
+        "firstSteps": [
+          "Requirements Management"
+        ],
+        "training": "Start with Requirements Management, the first step and the spine of the role. Learn to write user stories and acceptance criteria in a clear, testable way, since those are your core outputs. Practice an intake conversation that turns a vague request into a scoped problem. Because you are accountable for what comes after, learn enough wireframing and customer experience mapping to guide the design even when others dra",
+        "foundationalToBuild": [
+          "Vision Formation",
+          "Requirements Management",
+          "User Stories",
+          "Behavior Driven Development (BDD) Scenarios",
+          "Meeting Facilitation",
+          "Advocacy",
+          "Attention to Detail",
+          "Critical Thinking",
+          "Logical Thinking",
+          "Problem-Solving"
+        ],
+        "toolsToLearn": [
+          "Notion",
+          "Figjam",
+          "Trello",
+          "Presentation Tools"
+        ],
+        "dayInLife": "On a cross-functional team, your day is spent turning fuzzy needs into a clear, agreed picture of what to build. You carry out the core requirements work: running intake and kickoff conversations, gathering and refining requirements, writing user stories and acceptance criteria, and framing the problems worth solving. You are also accountable for what those requirements become, making sure they flow cleanly into wireframes, prototypes, customer e"
+      }
+    },
+    {
+      "slug": "agile-coach",
+      "name": "Agile Coach",
+      "socCode": "13-1082.00",
+      "description": "An Agile Coach helps a team work better together, not by managing them, but by guiding how they collaborate. You teach agile ways of working, run workshops, and help the team build trust, ownership, and steady improvement. A lot of the job is noticing how people interact and gently helping them get unstuck. It fits people who care about others' growth, like facilitating more than directing, and find satisfaction in watching a team come into its own.",
+      "otherTitles": [
+        "Scrum Master",
+        "Delivery Lead",
+        "Iteration Manager",
+        "Team Coach",
+        "Agile Delivery Manager"
+      ],
+      "foundationalSkills": [
+        "Kanban Board Management",
+        "Storytelling",
+        "Agile Coaching",
+        "Agile Method Selection",
+        "Workshop Facilitation",
+        "Advocacy",
+        "Attention to Detail",
+        "Coaching",
+        "Critical Thinking",
+        "Logical Thinking"
+      ],
+      "skills": [
+        "Kanban Board Management",
+        "Storytelling",
+        "Agile Coaching",
+        "Public Speaking",
+        "Prioritization",
+        "AI Prompting",
+        "Negotiation",
+        "Agile Method Selection",
+        "Meeting Facilitation",
+        "Presentation",
+        "Workshop Facilitation",
+        "Scrum Management"
+      ],
+      "tools": [
+        "Notion",
+        "Figjam",
+        "Zoom",
+        "Trello",
+        "Presentation Tools"
+      ],
+      "deliverables": [
+        "Personal Growth Roadmap",
+        "Burn Down Chart",
+        "Refined Backlog",
+        "Sprint Plan",
+        "Sprint Demo Presentation",
+        "Sprint Retro Action Items",
+        "Sprint Goals",
+        "Agile Maturity Measurements"
+      ],
+      "specializations": [
+        "Sprint Master"
+      ],
+      "transition": {
+        "firstSteps": [
+          "Kanban Board Management",
+          "Agile Method Selection",
+          "Scrum Management"
+        ],
+        "training": "Start with Agile Method Selection and Kanban Board Management, then learn to run the core ceremonies: planning, retro, and demo. Practice facilitating a real session and coaching one teammate. Since you are accountable for the team improving, learn to read agile maturity and shape working agreements. Pick up FigJam and Trello, and learn Scrum deeply. Lean on your facilitation while you trade lecturing for serving the",
+        "foundationalToBuild": [
+          "Kanban Board Management",
+          "Storytelling",
+          "Agile Coaching",
+          "Agile Method Selection",
+          "Workshop Facilitation",
+          "Process Management",
+          "Advocacy",
+          "Attention to Detail",
+          "Coaching",
+          "Critical Thinking"
+        ],
+        "toolsToLearn": [
+          "Notion",
+          "Figjam",
+          "Zoom",
+          "Trello",
+          "Presentation Tools"
+        ],
+        "dayInLife": "On a cross-functional team, your day is about how the team works together, more than what it builds. You carry out and see through the facilitation: running sprint planning, retrospectives, and demos, helping the team set working agreements and clear roles, tracking sprint progress, and coaching people one on one. You produce things like working agreements, a team process map, a psychological safety plan, and agile maturity measurements. You are "
+      }
+    }
+  ]
+}

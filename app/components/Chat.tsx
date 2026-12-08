@@ -174,13 +174,13 @@ export default function Chat() {
               {m.role === "assistant" && m.citations && m.citations.length > 0 && (
                 <div className="sources">
                   <span className="sources-label">
-                    {m.citations.length > 1 ? "Sources" : "Source"} · O*NET
+                    {m.citations.length > 1 ? "Sources" : "Source"}
                   </span>
                   <ul className="chips">
                     {m.citations.map((c) => (
                       <li key={c.socCode} className="chip">
                         {c.title}
-                        <span className="chip-soc">{c.socCode}</span>
+                        {c.socCode && <span className="chip-soc">{c.socCode}</span>}
                       </li>
                     ))}
                   </ul>
