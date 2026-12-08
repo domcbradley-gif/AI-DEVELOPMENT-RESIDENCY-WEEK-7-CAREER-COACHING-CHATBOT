@@ -47,6 +47,11 @@ export default function Home() {
               what to learn next, the tools to pick up, and the deliverables that prove
               each skill, plus a transition path for career-changers.
             </li>
+            <li>
+              <b>ESCO</b> (the EU&apos;s occupation vocabulary) &mdash; about 29,000
+              alternative job titles, so Quinn recognises the many different ways people
+              name the same job and can point you to the right occupation.
+            </li>
           </ul>
           <p>
             These layers work together: O*NET and BLS describe <i>what a job is, what it

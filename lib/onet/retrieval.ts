@@ -1,5 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 import { Occupation } from "@/lib/types";
+import { escoExpand } from "@/lib/onet/esco";
 
 // Generic filler words that otherwise pollute keyword search with unrelated
 // occupations (e.g. "what is it like to be a ..."). Distinctive words
@@ -70,6 +71,9 @@ function cleanQuery(q: string): string {
   for (const t of tokens) {
     if (SYNONYMS[t]) expansion += " " + SYNONYMS[t];
   }
+
+  // ESCO everyday job-title phrasings -> standard occupation names
+  for (const label of escoExpand(lower)) expansion += " " + label;
 
   const cleaned = (tokens.join(" ") + expansion).trim();
   return cleaned.length > 0 ? cleaned : q;
