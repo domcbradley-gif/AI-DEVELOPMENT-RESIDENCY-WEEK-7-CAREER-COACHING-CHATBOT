@@ -507,3 +507,23 @@ body {
 .data-note b {
   color: var(--text);
 }
+
+/* Rendered-answer formatting */
+.answer > *:first-child { margin-top: 0; }
+.answer > *:last-child { margin-bottom: 0; }
+.answer .md-h {
+  margin: 12px 0 6px;
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+.answer ul,
+.answer ol {
+  margin: 8px 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.answer li {
+  white-space: normal;
+}

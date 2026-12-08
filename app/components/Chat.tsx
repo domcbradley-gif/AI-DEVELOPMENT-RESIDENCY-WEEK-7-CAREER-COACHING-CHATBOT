@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { FormEvent } from "react";
 import type { ChatResponse, Citation, OccupationFacts } from "@/lib/types";
 import OwlMark from "@/app/components/OwlMark";
@@ -32,6 +33,86 @@ function parseOutlook(s?: string) {
   if (pct != null) dir = pct >= 1.5 ? "grow" : pct <= -1 ? "decline" : "flat";
   const pctStr = pct == null ? "" : `${pct > 0 ? "+" : ""}${pct}%`;
   return { pctStr, label, dir };
+}
+
+// Minimal, dependency-free Markdown rendering for Quinn's answers: bold,
+// headings, and bullet / numbered lists. Plain text otherwise.
+function MdInline({ text }: { text: string }) {
+  const parts = text.split(/\*\*/);
+  return (
+    <>
+      {parts.map((p, i) => (i % 2 === 1 ? <strong key={i}>{p}</strong> : <span key={i}>{p}</span>))}
+    </>
+  );
+}
+
+function MarkdownLite({ text }: { text: string }) {
+  const lines = text.split(/\r?\n/);
+  const blocks: ReactNode[] = [];
+  let para: string[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+  let k = 0;
+  const flushPara = () => {
+    if (para.length) {
+      blocks.push(
+        <p key={k++} className="text">
+          <MdInline text={para.join(" ")} />
+        </p>
+      );
+      para = [];
+    }
+  };
+  const flushList = () => {
+    if (list) {
+      const items = list.items.map((it, i) => (
+        <li key={i}>
+          <MdInline text={it} />
+        </li>
+      ));
+      blocks.push(
+        list.ordered ? <ol key={k++}>{items}</ol> : <ul key={k++}>{items}</ul>
+      );
+      list = null;
+    }
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    const h = line.match(/^#{1,6}\s+(.*)$/);
+    const b = line.match(/^[-*]\s+(.*)$/);
+    const o = line.match(/^\d+\.\s+(.*)$/);
+    if (line === "") {
+      flushPara();
+      flushList();
+    } else if (h) {
+      flushPara();
+      flushList();
+      blocks.push(
+        <p key={k++} className="md-h">
+          <MdInline text={h[1]} />
+        </p>
+      );
+    } else if (b) {
+      flushPara();
+      if (!list || list.ordered) {
+        flushList();
+        list = { ordered: false, items: [] };
+      }
+      list.items.push(b[1]);
+    } else if (o) {
+      flushPara();
+      if (!list || !list.ordered) {
+        flushList();
+        list = { ordered: true, items: [] };
+      }
+      list.items.push(o[1]);
+    } else {
+      flushList();
+      para.push(line);
+    }
+  }
+  flushPara();
+  flushList();
+  return <div className="answer">{blocks}</div>;
 }
 
 function FactCard({ facts }: { facts: OccupationFacts }) {
@@ -160,7 +241,11 @@ export default function Chat() {
             </div>
             <div className="bubble">
               <span className="who">{m.role === "user" ? "You" : "Quinn"}</span>
-              <p className="text">{m.text}</p>
+              {m.role === "assistant" ? (
+                <MarkdownLite text={m.text} />
+              ) : (
+                <p className="text">{m.text}</p>
+              )}
               {m.role === "assistant" && m.comparison && m.comparison.length === 2 && (
                 <div className="compare">
                   {m.comparison.map((f) => (
