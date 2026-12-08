@@ -67,6 +67,7 @@ export default function Home() {
       </nav>
 
       <section className="hero">
+        <div className="hero-copy">
         <p className="eyebrow">Grounded in U.S. government data &middot; cites every answer</p>
         <h1>Find a career that fits &mdash; with answers you can trust.</h1>
         <p className="hero-sub">
@@ -81,6 +82,8 @@ export default function Home() {
           <li>Says &ldquo;I don&apos;t have that&rdquo; instead of making things up</li>
         </ul>
         <a href="#demo" className="cta">Ask Quinn &mdash; it&apos;s free</a>
+
+        </div>
 
         <div id="demo" className="demo-frame">
           <div className="demo-bar" aria-hidden="true">

@@ -661,11 +661,16 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 
 /* hero */
 .hero {
-  text-align: center;
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 36px 0 0;
+  padding: 44px 0 0;
+  text-align: left;
 }
+.hero-copy { min-width: 0; }
 .eyebrow {
   color: var(--primary);
   font-weight: 700;
@@ -681,20 +686,17 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   margin: 0 0 18px;
 }
 .hero-sub {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--muted);
-  max-width: 62ch;
-  margin: 0 auto 20px;
+  margin: 0 0 20px;
 }
 .hero-promises {
   list-style: none;
   padding: 0;
-  margin: 0 auto 26px;
+  margin: 0 0 26px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  justify-content: center;
-  max-width: 72ch;
+  flex-direction: column;
+  gap: 9px;
 }
 .hero-promises li {
   position: relative;
@@ -724,8 +726,8 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 
 /* embedded demo */
 .demo-frame {
-  margin: 40px auto 0;
-  max-width: 880px;
+  margin: 0;
+  max-width: none;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -863,6 +865,15 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 
 .landing .site-footer { max-width: 840px; margin: 48px auto 0; }
 
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+    max-width: 620px;
+  }
+  .hero-promises { align-items: center; }
+}
 @media (max-width: 680px) {
   .steps,
   .usecase-grid,
