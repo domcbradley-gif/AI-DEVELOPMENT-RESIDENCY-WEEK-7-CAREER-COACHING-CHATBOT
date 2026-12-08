@@ -28,9 +28,28 @@ export const TECHFLEET_SOURCE = DATA.source;
 
 // alias (lowercased role title / other titles) -> role, longest alias first
 const INDEX: { alias: string; role: TechFleetRole }[] = [];
+// Everyday phrasings (incl. the transition-guide field names) per role slug.
+const EXTRA_ALIASES: Record<string, string[]> = {
+  "ux-designer": ["ux design", "user experience design", "ux/ui"],
+  "ui-designer": ["ui design"],
+  "ux-researcher": ["ux research", "user research"],
+  "product-designer": ["product design"],
+  "ux-writer": ["ux writing", "content design", "content strategy"],
+  "project-manager": ["project management"],
+  "engineer": [
+    "software engineering", "software engineer", "software development",
+    "software developer", "coding", "coder", "programming", "programmer",
+  ],
+  "product-owner": ["product ownership"],
+  "product-manager": ["product management"],
+  "business-analyst": ["business analysis", "business analytics"],
+  "agile-coach": ["agile coaching", "scrum master", "scrum"],
+};
+
 for (const r of DATA.roles) {
   const aliases = new Set<string>([r.name.toLowerCase(), r.slug.replace(/-/g, " ")]);
   for (const o of r.otherTitles) aliases.add(o.toLowerCase());
+  for (const a of EXTRA_ALIASES[r.slug] ?? []) aliases.add(a);
   for (const a of aliases) INDEX.push({ alias: a, role: r });
 }
 INDEX.sort((a, b) => b.alias.length - a.alias.length);
