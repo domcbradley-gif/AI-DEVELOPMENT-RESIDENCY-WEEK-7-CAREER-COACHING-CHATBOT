@@ -895,3 +895,41 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   .source-grid { grid-template-columns: repeat(2, 1fr); }
   .demo-body { padding: 14px; }
 }
+
+/* "Careers like this" (adjacent roles) */
+.related {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.related-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.related-chips {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.related-chip {
+  background: var(--secondary);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary-strong);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.related-chip:hover {
+  border-color: var(--primary);
+  background: var(--surface-2);
+}

@@ -12,6 +12,7 @@ export type Occupation = {
   medianWage?: number; // BLS median annual wage
   outlook?: string; // BLS projected growth summary
   altTitles?: string[];
+  related?: Citation[]; // "careers like this" (O*NET related occupations)
 };
 
 export type Citation = { socCode: string; title: string };
@@ -34,6 +35,7 @@ export type ChatResponse = {
   citations: Citation[];
   grounded: boolean;
   primary?: OccupationFacts;
+  relatedRoles?: Citation[];
   comparison?: OccupationFacts[]; // two occupations for a side-by-side compare
   clarify?: string;
 };

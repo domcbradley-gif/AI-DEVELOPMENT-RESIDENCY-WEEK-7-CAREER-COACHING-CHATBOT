@@ -14,6 +14,7 @@ type Msg = {
   grounded?: boolean;
   primary?: OccupationFacts;
   comparison?: OccupationFacts[];
+  relatedRoles?: Citation[];
 };
 
 const EXAMPLES = [
@@ -138,6 +139,7 @@ export default function Chat() {
           grounded: data.grounded,
           primary: data.primary,
           comparison: data.comparison,
+          relatedRoles: data.relatedRoles,
         },
       ]);
     } catch {
@@ -218,6 +220,24 @@ export default function Chat() {
                       <li key={c.socCode} className="chip">
                         {c.title}
                         {c.socCode && <span className="chip-soc">{c.socCode}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {m.role === "assistant" && m.relatedRoles && m.relatedRoles.length > 0 && (
+                <div className="related">
+                  <span className="related-label">Careers like this</span>
+                  <ul className="related-chips">
+                    {m.relatedRoles.map((c) => (
+                      <li key={c.socCode}>
+                        <button
+                          type="button"
+                          className="related-chip"
+                          onClick={() => send(`Tell me about ${c.title}`)}
+                        >
+                          {c.title}
+                        </button>
                       </li>
                     ))}
                   </ul>

@@ -102,6 +102,7 @@ function mapRows(data: unknown): Occupation[] {
     medianWage: (row.median_wage as number) ?? undefined,
     outlook: (row.outlook as string) ?? undefined,
     altTitles: (row.alt_titles as string[]) ?? [],
+    related: (row.related as { socCode: string; title: string }[]) ?? [],
   }));
 }
 

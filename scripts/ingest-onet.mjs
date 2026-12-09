@@ -151,6 +151,25 @@ async function main() {
   const jobZone = group(readCsv("job_zones.csv"), "Job Zone");
   const bls = readBlsCsv();
 
+  // Related ("careers like this") occupations, ordered by O*NET's Index.
+  const relatedRows = readCsv("related_occupations.csv");
+  const relatedByCode = new Map();
+  for (const r of relatedRows) {
+    const k = r[SOC];
+    if (!k) continue;
+    if (!relatedByCode.has(k)) relatedByCode.set(k, []);
+    relatedByCode.get(k).push({
+      socCode: r["Related O*NET-SOC Code"],
+      title: r["Related Title"],
+      idx: parseInt(r["Index"], 10) || 999,
+    });
+  }
+  const related = new Map();
+  for (const [k, arr] of relatedByCode) {
+    arr.sort((a, b) => a.idx - b.idx);
+    related.set(k, arr.slice(0, 6).map((x) => ({ socCode: x.socCode, title: x.title })));
+  }
+
   // Interests (RIASEC): top types by Occupational Interest score.
   const interestRows = readCsv("career_interest_types.csv").filter((r) => r["Scale ID"] === "OI");
   const interestsByCode = new Map();
@@ -185,6 +204,7 @@ async function main() {
     const outlook = b ? outlookText(b.pct) : undefined;
     const education = b && b.edu ? b.edu : zoneEdu;
     const experience = b && b.exp ? b.exp : undefined;
+    const relatedRoles = related.get(code) ?? [];
     const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
     return {
       soc_code: code,
@@ -196,6 +216,7 @@ async function main() {
       interests: intr,
       education,
       experience,
+      related: relatedRoles,
       median_wage,
       outlook,
       alt_titles: at,

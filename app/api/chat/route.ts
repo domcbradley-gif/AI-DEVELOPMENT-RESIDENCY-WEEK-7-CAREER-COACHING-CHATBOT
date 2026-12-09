@@ -119,6 +119,7 @@ export async function POST(req: NextRequest) {
       citations,
       grounded: true,
       primary: top ? facts(top) : undefined,
+      relatedRoles: top?.related && top.related.length > 0 ? top.related.slice(0, 6) : undefined,
     };
     return NextResponse.json(res);
   } catch (e) {
