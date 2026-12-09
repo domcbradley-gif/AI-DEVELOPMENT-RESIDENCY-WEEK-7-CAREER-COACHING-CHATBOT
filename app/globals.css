@@ -633,9 +633,9 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 }
 
 .landing {
-  max-width: 960px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 16px 64px;
+  padding: 0 24px 64px;
 }
 
 /* nav */
@@ -676,12 +676,12 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 /* hero */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
   align-items: center;
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 44px 0 0;
+  padding: 28px 0 8px;
   text-align: left;
 }
 .hero-copy { min-width: 0; }
