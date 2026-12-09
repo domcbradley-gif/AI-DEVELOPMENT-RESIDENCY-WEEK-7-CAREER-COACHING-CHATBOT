@@ -17,6 +17,7 @@ function facts(o: Occupation): OccupationFacts {
     outlook: o.outlook,
     education: o.education,
     experience: o.experience,
+    onJobTraining: o.onJobTraining,
     workContext: o.workContext,
   };
 }

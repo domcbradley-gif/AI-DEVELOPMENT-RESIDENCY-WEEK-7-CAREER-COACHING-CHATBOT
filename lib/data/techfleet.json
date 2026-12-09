@@ -946,5 +946,1401 @@
         "dayInLife": "On a cross-functional team, your day is about how the team works together, more than what it builds. You carry out and see through the facilitation: running sprint planning, retrospectives, and demos, helping the team set working agreements and clear roles, tracking sprint progress, and coaching people one on one. You produce things like working agreements, a team process map, a psychological safety plan, and agile maturity measurements. You are "
       }
     }
-  ]
+  ],
+  "skillGuides": {
+    "Interviewing": {
+      "build": [
+        "Requirements Gathering",
+        "Kickoff / Intake",
+        "Primary Research"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Survey Design": {
+      "build": [
+        "Creating Research Plans"
+      ],
+      "prove": [
+        "Task Analysis",
+        "Affinity Map",
+        "Research Plan"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Usability Testing": {
+      "build": [
+        "Creating Research Plans",
+        "Primary Research"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Empathy Map",
+        "Task Analysis"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Research Facilitation": {
+      "build": [
+        "Primary Research"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Empathy Map",
+        "Research Report"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Experiment Design": {
+      "build": [
+        "Creating Research Plans"
+      ],
+      "prove": [
+        "Task Analysis",
+        "Affinity Map",
+        "Research Plan"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Research Analysis": {
+      "build": [
+        "Analyzing Research Findings"
+      ],
+      "prove": [
+        "Research Report",
+        "Rainbow Table",
+        "Usability Test Report"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Affinity Mapping": {
+      "build": [
+        "Analyzing Research Findings"
+      ],
+      "prove": [
+        "Research Report",
+        "Rainbow Table",
+        "Usability Test Report"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Problem Statements": {
+      "build": [
+        "Generating Problem Statements",
+        "Creating Acceptance Criteria"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Vision Formation": {
+      "build": [
+        "Feature Vision Definition",
+        "Strategy Definition",
+        "Release Vision Definition"
+      ],
+      "prove": [
+        "Vision Boards",
+        "Acceptance Criteria",
+        "Business Plan"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Backlog Management": {
+      "build": [
+        "Tracking Milestone Progress",
+        "Tracking Epic Progress",
+        "Product Roadmap Maintenance"
+      ],
+      "prove": [
+        "Gantt Chart",
+        "Burn Down Chart",
+        "Roadmap"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Kanban Board Management": {
+      "build": [
+        "Product Backlog Maintenance"
+      ],
+      "prove": [
+        "Refined Backlog"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Requirements Management": {
+      "build": [
+        "Requirements Gathering",
+        "Requirements Refinement",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "User Stories": {
+      "build": [
+        "Requirements Refinement",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Acceptance Criteria",
+        "User Story Statements",
+        "Behavior-Driven Development Scenarios"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Branding": {
+      "build": [
+        "Brand Identity Formation",
+        "Icon and Logo Creation",
+        "Creating Illustrations"
+      ],
+      "prove": [
+        "Editorial Style Guide",
+        "Brand Identity",
+        "Brand Archetypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Interaction Design": {
+      "build": [
+        "Wireframing",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Information Architecture": {
+      "build": [
+        "Wireframing",
+        "Developing Information Architecture",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Go-to-Market Strategy": {
+      "build": [
+        "Developing Go-To-Market Strategy"
+      ],
+      "prove": [
+        "Marketing Plan",
+        "Release Plan",
+        "Go-To-Market Plan"
+      ],
+      "learn": "Atlassian's guide to product management: https://www.atlassian.com/agile/product-management"
+    },
+    "Customer Experience Strategy": {
+      "build": [
+        "Customer Experience Mapping"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Customer Experience Diagram"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Motor-Based Accessibility": {
+      "build": [
+        "Wireframing",
+        "Developing Information Architecture",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "W3C Web Accessibility Initiative (WAI), the standard for digital accessibility: https://www.w3.org/WAI/"
+    },
+    "Gestalt Principles": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Design Patterns": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Prototyping": {
+      "build": [
+        "Wireframing",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Information Hierarchy": {
+      "build": [
+        "Wireframing",
+        "Developing Information Architecture",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Typography": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "Brand Identity Formation"
+      ],
+      "prove": [
+        "Editorial Style Guide",
+        "Brand Identity",
+        "Wireframes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Graphic Design": {
+      "build": [
+        "Icon and Logo Creation",
+        "Creating Illustrations"
+      ],
+      "prove": [
+        "Logo and Brand Assets"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Contextual Inquiries": {
+      "build": [
+        "A/B Prototype Test Creation",
+        "Creating Research Plans"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Behavior Driven Development (BDD) Scenarios": {
+      "build": [
+        "Writing Requirements",
+        "QA Testing",
+        "User Acceptance Testing"
+      ],
+      "prove": [
+        "Acceptance Criteria",
+        "User Story Statements",
+        "Behavior-Driven Development Scenarios"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Information Visualization": {
+      "build": [
+        "Wireframing",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Mental Models": {
+      "build": [
+        "Wireframing",
+        "Prototype Creation",
+        "Primary Research"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Wireframes",
+        "Low-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Visual Signifiers": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Storytelling": {
+      "build": [
+        "Presenting Research Results",
+        "Storyboarding",
+        "Creating Presentations"
+      ],
+      "prove": [
+        "Storyboard",
+        "Research Report",
+        "Sprint Demo Presentation"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Epic and Feature Management": {
+      "build": [
+        "Release Scope Definition",
+        "Feature Vision Definition",
+        "Product Roadmap Maintenance"
+      ],
+      "prove": [
+        "Epics and Features",
+        "Release-level Scope",
+        "Acceptance Criteria"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Release Management": {
+      "build": [
+        "Release Scope Definition",
+        "Feature Vision Definition",
+        "Product Roadmap Maintenance"
+      ],
+      "prove": [
+        "Vision Boards",
+        "Epics and Features",
+        "Release-level Scope"
+      ],
+      "learn": "Atlassian's guide to product management: https://www.atlassian.com/agile/product-management"
+    },
+    "Agile Coaching": {
+      "build": [
+        "Coaching Team Mates"
+      ],
+      "prove": [
+        "Personal Growth Roadmap"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Velocity Measurement": {
+      "build": [
+        "Level of Effort Estimation"
+      ],
+      "prove": [
+        "Refined Backlog",
+        "Sprint Goals"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Ethnography": {
+      "build": [
+        "Analyzing Research Findings",
+        "Creating Research Plans",
+        "Primary Research"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Empathy Map",
+        "Task Analysis"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Public Speaking": {
+      "build": [
+        "Presenting Research Results",
+        "Kickoff / Intake",
+        "Sprint Retrospective Facilitation"
+      ],
+      "prove": [
+        "Project Hand-off",
+        "Statement of Work",
+        "Key Performance Indicators (KPI's)"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Prioritization": {
+      "build": [
+        "Sprint Planning",
+        "Product Backlog Maintenance"
+      ],
+      "prove": [
+        "Refined Backlog",
+        "Sprint Plan",
+        "Sprint Goals"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Click Testing": {
+      "build": [
+        "Creating Research Plans",
+        "Choosing Research Methods"
+      ],
+      "prove": [
+        "Task Analysis",
+        "Affinity Map",
+        "Research Plan"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Tree Testing": {
+      "build": [
+        "Experiment Design",
+        "Primary Research"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Empathy Map",
+        "Research Report"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Icon Design": {
+      "build": [
+        "Icon and Logo Creation"
+      ],
+      "prove": [
+        "Logo and Brand Assets"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Design Systems Management": {
+      "build": [
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Design System",
+        "Component Library"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Heuristics": {
+      "build": [
+        "UX Heuristics Analysis"
+      ],
+      "prove": [
+        "UX Audit Report"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "AI Prompting": {
+      "build": [
+        "Wireframing",
+        "Writing Requirements",
+        "Generating Problem Statements"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Data Analysis": {
+      "build": [
+        "Analyzing Research Findings",
+        "Market Research",
+        "Developing Go-To-Market Strategy"
+      ],
+      "prove": [
+        "Competitive Analysis",
+        "Market Research Analysis",
+        "Business Plan"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Negotiation": {
+      "build": [
+        "Release Scope Definition",
+        "Requirements Gathering",
+        "Requirements Refinement"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Agile Method Selection": {
+      "build": [
+        "Team Role and Responsibility Definition",
+        "Defining Team Process",
+        "Defining Research Operations"
+      ],
+      "prove": [
+        "RACI Charts",
+        "Kanban Board Statuses",
+        "Team Process Map"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Assumption Formation": {
+      "build": [
+        "Generating Problem Statements",
+        "Creating Research Plans",
+        "Creating Acceptance Criteria"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Project Management": {
+      "build": [
+        "Sprint Planning",
+        "Kickoff / Intake",
+        "Tracking Milestone Progress"
+      ],
+      "prove": [
+        "Project Hand-off",
+        "Statement of Work",
+        "Key Performance Indicators (KPI's)"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Meeting Facilitation": {
+      "build": [
+        "Requirements Gathering",
+        "Requirements Refinement",
+        "Sprint Planning"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Object-oriented Programming Languages": {
+      "build": [
+        "Server-Side Coding",
+        "Front-End Coding",
+        "Blockchain Coding"
+      ],
+      "prove": [
+        "Code",
+        "Coding Documentation",
+        "API LIbrary"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Algorithm Design": {
+      "build": [
+        "Server-Side Coding",
+        "Front-End Coding",
+        "Blockchain Coding"
+      ],
+      "prove": [
+        "Code",
+        "Coding Documentation",
+        "API LIbrary"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Command Line Scripting Languages": {
+      "build": [
+        "Server-Side Coding",
+        "Blockchain Coding"
+      ],
+      "prove": [
+        "Code",
+        "API LIbrary",
+        "Smart Contracts"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Product-Market Fit": {
+      "build": [
+        "Product Positioning",
+        "Market Research",
+        "Developing Go-To-Market Strategy"
+      ],
+      "prove": [
+        "Competitive Analysis",
+        "Market Research Analysis",
+        "Business Plan"
+      ],
+      "learn": "Atlassian's guide to product management: https://www.atlassian.com/agile/product-management"
+    },
+    "Network Architecture": {
+      "build": [
+        "Developing Information Architecture"
+      ],
+      "prove": [
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes",
+        "Sitemap"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Information Security": {
+      "build": [
+        "Threat Modeling",
+        "Security Protocol Definition",
+        "Information Security Audit"
+      ],
+      "prove": [
+        "Network Architecture"
+      ],
+      "learn": "OWASP, the open community for software security: https://owasp.org/"
+    },
+    "UX Research Method Selection": {
+      "build": [
+        "Creating Research Plans"
+      ],
+      "prove": [
+        "Task Analysis",
+        "Affinity Map",
+        "Research Plan"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Database Architecture": {
+      "build": [
+        "Database Creation"
+      ],
+      "prove": [
+        "Entity Relationship Diagrams",
+        "Database Architecture"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Service Design": {
+      "build": [
+        "Customer Experience Mapping"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Customer Experience Diagram"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Database Management": {
+      "build": [
+        "Database Creation"
+      ],
+      "prove": [
+        "Entity Relationship Diagrams",
+        "Database Architecture"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "User Interface Design": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "API's": {
+      "build": [
+        "Server-Side Coding",
+        "Front-End Coding",
+        "Blockchain Coding"
+      ],
+      "prove": [
+        "Code",
+        "Coding Documentation",
+        "API LIbrary"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Agile UX": {
+      "build": [
+        "Analyzing Research Findings",
+        "Secondary Research",
+        "Sprint Demo Facilitation"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Empathy Map",
+        "Task Analysis"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Perceptual-Based Accessibility": {
+      "build": [
+        "Wireframing",
+        "Developing Information Architecture",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "W3C Web Accessibility Initiative (WAI), the standard for digital accessibility: https://www.w3.org/WAI/"
+    },
+    "Cognitive-Based Accessibility": {
+      "build": [
+        "Wireframing",
+        "Developing Information Architecture",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "W3C Web Accessibility Initiative (WAI), the standard for digital accessibility: https://www.w3.org/WAI/"
+    },
+    "Blockchain Programming Languages": {
+      "build": [
+        "Blockchain Coding"
+      ],
+      "prove": [
+        "Code",
+        "Smart Contracts"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Server-Side Scripting Languages": {
+      "build": [
+        "Server-Side Coding"
+      ],
+      "prove": [
+        "Code",
+        "API LIbrary"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Database Queries": {
+      "build": [
+        "Server-Side Coding",
+        "Database Creation"
+      ],
+      "prove": [
+        "Code",
+        "Entity Relationship Diagrams",
+        "Database Architecture"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Web Scripting Languages": {
+      "build": [
+        "Front-End Coding"
+      ],
+      "prove": [
+        "Code",
+        "Coding Documentation",
+        "API LIbrary"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Statistics": {
+      "build": [
+        "Analyzing Research Findings",
+        "Collecting Analytics"
+      ],
+      "prove": [
+        "UX Audit Report",
+        "Research Report",
+        "Rainbow Table"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "UI Specifications for Development": {
+      "build": [
+        "Creating Annotations"
+      ],
+      "prove": [
+        "UI Development Specifications",
+        "Design Annotation"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Acceptance Criteria Creation": {
+      "build": [
+        "Requirements Gathering",
+        "Requirements Refinement",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Use Case Scenarios": {
+      "build": [
+        "Requirements Gathering",
+        "Requirements Refinement",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Executive Summaries": {
+      "build": [
+        "Kickoff / Intake",
+        "Optimizing SEO"
+      ],
+      "prove": [
+        "Project Hand-off",
+        "Statement of Work",
+        "Key Performance Indicators (KPI's)"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Accessibility": {
+      "build": [
+        "UX Heuristics Analysis",
+        "Optimizing SEO"
+      ],
+      "prove": [
+        "UX Audit Report",
+        "SEO Strategy"
+      ],
+      "learn": "W3C Web Accessibility Initiative (WAI), the standard for digital accessibility: https://www.w3.org/WAI/"
+    },
+    "Signifiers": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Design Thinking": {
+      "build": [
+        "Strategy Definition",
+        "Facilitating Agile Workshops",
+        "Rapid Ideation"
+      ],
+      "prove": [
+        "Business Plan",
+        "Go-To-Market Plan",
+        "Sketches"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Making Wireframes": {
+      "build": [
+        "Wireframing",
+        "Developing Information Architecture",
+        "Prototype Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Presentation": {
+      "build": [
+        "Presenting Research Results",
+        "Sprint Demo Facilitation"
+      ],
+      "prove": [
+        "Research Report",
+        "Sprint Demo Presentation",
+        "Usability Test Report"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "A/B Prototype Testing": {
+      "build": [
+        "A/B Prototype Test Creation",
+        "Creating Research Plans",
+        "Choosing Research Methods"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Concept Testing": {
+      "build": [
+        "A/B Prototype Test Creation",
+        "Creating Research Plans"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Responsive Design": {
+      "build": [
+        "Wireframing",
+        "Design Component Creation",
+        "UI Kit Creation"
+      ],
+      "prove": [
+        "Wireframes",
+        "Low-Fidelity Prototypes",
+        "High-Fidelity Prototypes"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Workshop Facilitation": {
+      "build": [
+        "Facilitating Agile Workshops"
+      ],
+      "prove": [],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Process Management": {
+      "build": [
+        "Defining Team Process",
+        "Defining Research Operations",
+        "Defining UX Design Operations"
+      ],
+      "prove": [
+        "Kanban Board Statuses",
+        "Team Process Map"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "QA Test Plan Creation": {
+      "build": [
+        "QA Testing",
+        "Autotest Creation",
+        "User Acceptance Testing"
+      ],
+      "prove": [
+        "QA Test Plan",
+        "Research Report",
+        "Research Plan"
+      ],
+      "learn": "MDN Web Docs, a trusted resource for building software: https://developer.mozilla.org/en-US/docs/Learn"
+    },
+    "Scrum Management": {
+      "build": [
+        "Sprint Planning",
+        "Level of Effort Estimation",
+        "Tracking Sprint Progress"
+      ],
+      "prove": [
+        "Burn Down Chart",
+        "Refined Backlog",
+        "Sprint Plan"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Working Agreements": {
+      "build": [
+        "Team Role and Responsibility Definition",
+        "Defining Team Process",
+        "Defining Research Operations"
+      ],
+      "prove": [
+        "RACI Charts",
+        "Kanban Board Statuses",
+        "Team Process Map"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Advocacy": {
+      "build": [
+        "Release Scope Definition",
+        "Requirements Gathering",
+        "Requirements Refinement"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Building Influence": {
+      "build": [
+        "Release Scope Definition",
+        "Requirements Gathering",
+        "Requirements Refinement"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Business Acumen": {
+      "build": [
+        "Release Scope Definition",
+        "Requirements Gathering",
+        "Requirements Refinement"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Atlassian's guide to product management: https://www.atlassian.com/agile/product-management"
+    },
+    "Buy-in Generation": {
+      "build": [
+        "Release Scope Definition",
+        "Requirements Gathering",
+        "Requirements Refinement"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Attention to Detail": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Delivering Feedback": {
+      "build": [
+        "Requirements Refinement",
+        "Presenting Research Results",
+        "Facilitating Agile Workshops"
+      ],
+      "prove": [
+        "Acceptance Criteria",
+        "User Story Statements",
+        "Refined Backlog"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Coaching": {
+      "build": [
+        "Coaching Team Mates"
+      ],
+      "prove": [
+        "Personal Growth Roadmap"
+      ],
+      "learn": "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban: https://www.atlassian.com/agile"
+    },
+    "Collaboration": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Conflict Resolution": {
+      "build": [
+        "Defining Team Working Agreements",
+        "Facilitating Agile Workshops",
+        "Coaching Team Mates"
+      ],
+      "prove": [
+        "Working Agreements",
+        "RACI Charts",
+        "Sprint Retro Action Items"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Creativity": {
+      "build": [
+        "Wireframing",
+        "Brand Identity Formation",
+        "Icon and Logo Creation"
+      ],
+      "prove": [
+        "Editorial Style Guide",
+        "Brand Identity",
+        "User Journey Map"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Critical Thinking": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Receiving Feedback": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Vision Boards",
+        "Epics and Features",
+        "Release-level Scope"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Initiative": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Logical Thinking": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Stakeholder Management": {
+      "build": [
+        "Requirements Gathering",
+        "Requirements Refinement",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Written Communication": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Organization": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Perserverence": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Problem-Solving": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Relationship Building": {
+      "build": [
+        "Product Roadmap Maintenance"
+      ],
+      "prove": [
+        "Roadmap"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Strategic Thinking": {
+      "build": [
+        "Release Scope Definition",
+        "Strategy Definition",
+        "Product Positioning"
+      ],
+      "prove": [
+        "Vision Boards",
+        "Epics and Features",
+        "Release-level Scope"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Systems Thinking": {
+      "build": [
+        "Customer Experience Mapping"
+      ],
+      "prove": [
+        "User Journey Map",
+        "Customer Experience Diagram"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Time Management": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Verbal Communication": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Teamwork": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Expectation Setting": {
+      "build": [
+        "Requirements Gathering",
+        "Requirements Refinement",
+        "Writing Requirements"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Acceptance Criteria"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Commitment": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    },
+    "Decision-Making": {
+      "build": [
+        "Wireframing",
+        "Release Scope Definition",
+        "Requirements Gathering"
+      ],
+      "prove": [
+        "Problem Statements",
+        "Problem Checklists",
+        "Epics and Features"
+      ],
+      "learn": "Nielsen Norman Group, a trusted source for UX research and design: https://www.nngroup.com/"
+    }
+  }
 }

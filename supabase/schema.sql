@@ -12,6 +12,7 @@ create table if not exists occupations (
   interests    text[] default '{}',
   education    text,
   experience   text,
+  on_job_training text,
   related      jsonb,
   work_context text[],
   median_wage  numeric,

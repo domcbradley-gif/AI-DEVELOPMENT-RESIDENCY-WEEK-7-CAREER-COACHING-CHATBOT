@@ -56,6 +56,12 @@ export default function FactCard({ facts }: { facts: OccupationFacts }) {
             <dd>{facts.experience}</dd>
           </div>
         )}
+        {facts.onJobTraining && (
+          <div className="fact">
+            <dt>Typical training</dt>
+            <dd>{facts.onJobTraining}</dd>
+          </div>
+        )}
       </dl>
       {facts.workContext && facts.workContext.length > 0 && (
         <div className="conditions">

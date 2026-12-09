@@ -9,6 +9,7 @@ export type Occupation = {
   knowledge: string[];
   education?: string; // typical entry level (BLS, falling back to O*NET Job Zone)
   experience?: string; // BLS work experience in a related occupation
+  onJobTraining?: string; // BLS typical on-the-job training (apprenticeship/OJT)
   medianWage?: number; // BLS median annual wage
   outlook?: string; // BLS projected growth summary
   altTitles?: string[];
@@ -27,6 +28,7 @@ export type OccupationFacts = {
   outlook?: string;
   education?: string;
   experience?: string;
+  onJobTraining?: string;
   workContext?: string[];
 };
 

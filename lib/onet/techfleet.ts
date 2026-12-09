@@ -23,7 +23,14 @@ export type TechFleetRole = {
   } | null;
 };
 
-const DATA = data as { source: string; sourceUrl: string; roles: TechFleetRole[] };
+type SkillGuide = { build: string[]; prove: string[]; learn: string };
+const DATA = data as {
+  source: string;
+  sourceUrl: string;
+  roles: TechFleetRole[];
+  skillGuides?: Record<string, SkillGuide>;
+};
+const SKILL_GUIDES: Record<string, SkillGuide> = DATA.skillGuides ?? {};
 export const TECHFLEET_SOURCE = DATA.source;
 
 // alias (lowercased role title / other titles) -> role, longest alias first
@@ -80,6 +87,20 @@ export function buildTechFleetContext(r: TechFleetRole): string {
     if (t.toolsToLearn.length) p.push(`TOOLS TO LEARN (for the switch): ${t.toolsToLearn.join("; ")}`);
     if (t.training) p.push(`TRAINING PATH: ${t.training}`);
     if (t.dayInLife) p.push(`A DAY IN THE LIFE: ${t.dayInLife}`);
+  }
+  const guides = r.foundationalSkills
+    .map((name) => ({ name, g: SKILL_GUIDES[name] }))
+    .filter((x): x is { name: string; g: SkillGuide } => !!x.g)
+    .slice(0, 5);
+  if (guides.length) {
+    p.push("BUILD & PROVE EACH SKILL (free / low-cost, from the Tech Fleet framework):");
+    for (const { name, g } of guides) {
+      const bits: string[] = [];
+      if (g.build.length) bits.push(`build by practicing: ${g.build.join(", ")}`);
+      if (g.prove.length) bits.push(`prove by making a portfolio piece: ${g.prove.join(", ")}`);
+      if (g.learn) bits.push(`learn more: ${g.learn}`);
+      p.push(`- ${name} — ${bits.join("; ")}`);
+    }
   }
   return p.join("\n");
 }

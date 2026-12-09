@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
   let q = sb
     .from("occupations")
-    .select("soc_code,title,median_wage,outlook,education,experience,interests,work_context")
+    .select("soc_code,title,median_wage,outlook,education,experience,on_job_training,interests,work_context")
     .overlaps("interests", interests)
     .not("median_wage", "is", null);
 
@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
     outlook: (r.outlook as string) ?? undefined,
     education: (r.education as string) ?? undefined,
     experience: (r.experience as string) ?? undefined,
+    onJobTraining: (r.on_job_training as string) ?? undefined,
     workContext: (r.work_context as string[]) ?? undefined,
   }));
   return NextResponse.json({ results });

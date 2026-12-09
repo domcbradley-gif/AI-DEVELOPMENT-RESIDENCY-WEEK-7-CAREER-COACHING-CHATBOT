@@ -98,13 +98,41 @@ for r in jf:
         role["transition"] = None
     roles.append(role)
 
+# Skill guides: how to build (activities), prove (deliverables), and learn more.
+sk = json.load(open(os.path.join(FW, "skills.json")))
+dl = json.load(open(os.path.join(FW, "deliverables.json")))
+# invert deliverables -> which skills they prove
+proves = {}
+for d in dl:
+    dn = d.get("Deliverable Name")
+    for sref in labels(d.get("Required Skills for the Deliverable")):
+        proves.setdefault(sref, [])
+        if dn and dn not in proves[sref]:
+            proves[sref].append(dn)
+skillGuides = {}
+for sk_item in sk:
+    name = sk_item.get("Skill Name")
+    if not name:
+        continue
+    learn = (sk_item.get("Where Can I Learn More?") or "").strip()
+    acts = labels(sk_item.get("Activities Involving the Skill"), 3)
+    prove = proves.get(name, [])[:3]
+    if not (learn or acts or prove):
+        continue
+    skillGuides[name] = {
+        "build": acts,
+        "prove": prove,
+        "learn": learn[:200],
+    }
+
 data = {
     "source": "Tech Fleet — Skills & Practices Framework (v1)",
     "sourceUrl": "https://github.com/techfleetworks/skills-and-practices-framework",
     "license": "See repository (CC-BY-style); used as an internal grounded data layer.",
     "roles": roles,
+    "skillGuides": skillGuides,
 }
 os.makedirs("lib/data", exist_ok=True)
 json.dump(data, open(OUT, "w"), indent=2, ensure_ascii=False)
-print(f"Wrote {OUT}: {len(roles)} roles, {sum(1 for r in roles if r['transition'])} with transition guides")
+print(f"Wrote {OUT}: {len(roles)} roles, {len(skillGuides)} skill guides")
 print("size:", os.path.getsize(OUT), "bytes")

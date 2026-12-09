@@ -108,12 +108,13 @@ function readBlsCsv() {
   const header = rows[0];
   const idx = (name) => header.indexOf(name);
   const iCode = idx("soc_code"), iType = idx("occ_type"), iWage = idx("median_wage"),
-        iPct = idx("pct_change"), iEdu = idx("education"), iExp = idx("experience");
+        iPct = idx("pct_change"), iEdu = idx("education"), iExp = idx("experience"),
+        iOjt = idx("on_job_training");
   const m = new Map();
   for (const r of rows.slice(1)) {
     const code = r[iCode];
     if (!code) continue;
-    m.set(code, { type: r[iType] || "", wage: r[iWage] || "", pct: r[iPct] || "", edu: r[iEdu] || "", exp: r[iExp] || "" });
+    m.set(code, { type: r[iType] || "", wage: r[iWage] || "", pct: r[iPct] || "", edu: r[iEdu] || "", exp: r[iExp] || "", ojt: r[iOjt] || "" });
   }
   return m;
 }
@@ -236,6 +237,7 @@ async function main() {
     const outlook = b ? outlookText(b.pct) : undefined;
     const education = b && b.edu ? b.edu : zoneEdu;
     const experience = b && b.exp ? b.exp : undefined;
+    const on_job_training = b && b.ojt ? b.ojt : undefined;
     const relatedRoles = related.get(code) ?? [];
     const work_context = wcByCode.has(code) ? workContextLabels(wcByCode.get(code)) : [];
     const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
@@ -249,6 +251,7 @@ async function main() {
       interests: intr,
       education,
       experience,
+      on_job_training,
       related: relatedRoles,
       work_context,
       median_wage,
