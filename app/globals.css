@@ -967,3 +967,33 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 @media (max-width: 560px) {
   .interest-grid { grid-template-columns: 1fr; }
 }
+
+/* Working-conditions tags on the fact card */
+.conditions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.conditions-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.condition-tags {
+  list-style: none;
+  padding: 0;
+  margin: 7px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.condition-tag {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

@@ -103,6 +103,7 @@ function mapRows(data: unknown): Occupation[] {
     outlook: (row.outlook as string) ?? undefined,
     altTitles: (row.alt_titles as string[]) ?? [],
     related: (row.related as { socCode: string; title: string }[]) ?? [],
+    workContext: (row.work_context as string[]) ?? [],
   }));
 }
 

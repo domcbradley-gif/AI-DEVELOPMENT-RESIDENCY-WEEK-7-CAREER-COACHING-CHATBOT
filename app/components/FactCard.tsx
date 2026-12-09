@@ -57,7 +57,19 @@ export default function FactCard({ facts }: { facts: OccupationFacts }) {
           </div>
         )}
       </dl>
-      <p className="factcard-note">U.S. Bureau of Labor Statistics, 2025–35 projections</p>
+      {facts.workContext && facts.workContext.length > 0 && (
+        <div className="conditions">
+          <span className="conditions-label">Working conditions &middot; O*NET</span>
+          <ul className="condition-tags">
+            {facts.workContext.map((c, i) => (
+              <li key={i} className="condition-tag">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="factcard-note">Pay &amp; outlook: U.S. Bureau of Labor Statistics, 2025–35 projections</p>
     </section>
   );
 }

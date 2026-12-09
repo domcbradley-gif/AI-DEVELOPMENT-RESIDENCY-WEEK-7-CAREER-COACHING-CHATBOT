@@ -13,6 +13,7 @@ export type Occupation = {
   outlook?: string; // BLS projected growth summary
   altTitles?: string[];
   related?: Citation[]; // "careers like this" (O*NET related occupations)
+  workContext?: string[]; // plain-language working-condition signals
 };
 
 export type Citation = { socCode: string; title: string };
@@ -26,6 +27,7 @@ export type OccupationFacts = {
   outlook?: string;
   education?: string;
   experience?: string;
+  workContext?: string[];
 };
 
 // Every answer is grounded (built only from retrieved O*NET context) or an

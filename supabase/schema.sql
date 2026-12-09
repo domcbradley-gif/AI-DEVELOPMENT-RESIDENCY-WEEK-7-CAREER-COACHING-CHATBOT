@@ -13,6 +13,7 @@ create table if not exists occupations (
   education    text,
   experience   text,
   related      jsonb,
+  work_context text[],
   median_wage  numeric,
   outlook      text,
   alt_titles   text[] default '{}',

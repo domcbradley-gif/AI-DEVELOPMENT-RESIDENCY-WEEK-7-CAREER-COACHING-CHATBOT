@@ -170,6 +170,38 @@ async function main() {
     related.set(k, arr.slice(0, 6).map((x) => ({ socCode: x.socCode, title: x.title })));
   }
 
+  // Work context -> plain-language sustainability signals (O*NET CX scale 1-5).
+  const WC = new Set([
+    "Spend Time Sitting", "Spend Time Standing", "Spend Time Walking or Running",
+    "Time Pressure", "Freedom to Make Decisions", "Contact With Others",
+  ]);
+  const wcByCode = new Map();
+  for (const r of readCsv("work_context.csv")) {
+    if (r["Scale ID"] !== "CX") continue;
+    const name = (r["Element Name"] || "").trim();
+    if (!WC.has(name)) continue;
+    const code = r[SOC];
+    if (!wcByCode.has(code)) wcByCode.set(code, {});
+    wcByCode.get(code)[name] = parseFloat(r["Data Value"]);
+  }
+  function workContextLabels(v) {
+    const out = [];
+    const sit = v["Spend Time Sitting"];
+    const active = Math.max(v["Spend Time Standing"] ?? 0, v["Spend Time Walking or Running"] ?? 0);
+    if (sit != null || active) {
+      if ((sit ?? 0) >= 3.75 && active < 3.25) out.push("Mostly seated");
+      else if (active >= 3.75) out.push("On your feet much of the day");
+      else out.push("A mix of sitting and moving");
+    }
+    const tp = v["Time Pressure"];
+    if (tp != null) out.push(tp >= 4.0 ? "Often under time pressure" : tp >= 2.75 ? "Some time pressure" : "Generally steady pace");
+    const fr = v["Freedom to Make Decisions"];
+    if (fr != null) out.push(fr >= 4.0 ? "A lot of freedom in how you work" : fr >= 3.0 ? "Some freedom in how you work" : "Closely directed work");
+    const co = v["Contact With Others"];
+    if (co != null) out.push(co >= 4.0 ? "Lots of contact with people" : co >= 2.75 ? "A moderate amount of people contact" : "Often works independently");
+    return out;
+  }
+
   // Interests (RIASEC): top types by Occupational Interest score.
   const interestRows = readCsv("career_interest_types.csv").filter((r) => r["Scale ID"] === "OI");
   const interestsByCode = new Map();
@@ -205,6 +237,7 @@ async function main() {
     const education = b && b.edu ? b.edu : zoneEdu;
     const experience = b && b.exp ? b.exp : undefined;
     const relatedRoles = related.get(code) ?? [];
+    const work_context = wcByCode.has(code) ? workContextLabels(wcByCode.get(code)) : [];
     const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
     return {
       soc_code: code,
@@ -217,6 +250,7 @@ async function main() {
       education,
       experience,
       related: relatedRoles,
+      work_context,
       median_wage,
       outlook,
       alt_titles: at,
