@@ -105,6 +105,8 @@ function mapRows(data: unknown): Occupation[] {
     altTitles: (row.alt_titles as string[]) ?? [],
     related: (row.related as { socCode: string; title: string }[]) ?? [],
     workContext: (row.work_context as string[]) ?? [],
+    automation: (row.automation as string) ?? undefined,
+    growthPct: (row.growth_pct as number) ?? undefined,
   }));
 }
 

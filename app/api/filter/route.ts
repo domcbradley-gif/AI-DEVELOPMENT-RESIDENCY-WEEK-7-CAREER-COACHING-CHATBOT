@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   if (!isDataLayerReady()) {
     return NextResponse.json({ results: [], error: "Data layer not configured." });
   }
-  let body: { education?: string; experience?: string; field?: string } = {};
+  let body: { education?: string; experience?: string; field?: string; sort?: string } = {};
   try {
     body = await req.json();
   } catch {
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
 
   let q = sb
     .from("occupations")
-    .select("soc_code,title,median_wage,outlook,education,experience,on_job_training,work_context");
+    .select("soc_code,title,median_wage,outlook,education,experience,on_job_training,work_context,automation,growth_pct");
 
   const edu = EDUCATION_OPTIONS.find((e) => e.value === body.education);
   if (edu) q = q.in("education", edu.raw as unknown as string[]);
@@ -33,7 +33,12 @@ export async function POST(req: NextRequest) {
     q = q.like("soc_code", `${body.field}%`);
   }
 
-  q = q.not("median_wage", "is", null).order("median_wage", { ascending: false }).limit(24);
+  if (body.sort === "growth") {
+    q = q.not("growth_pct", "is", null).order("growth_pct", { ascending: false });
+  } else {
+    q = q.not("median_wage", "is", null).order("median_wage", { ascending: false });
+  }
+  q = q.limit(24);
 
   const { data, error } = await q;
   if (error) {
@@ -50,6 +55,7 @@ export async function POST(req: NextRequest) {
     experience: (r.experience as string) ?? undefined,
     onJobTraining: (r.on_job_training as string) ?? undefined,
     workContext: (r.work_context as string[]) ?? undefined,
+    automation: (r.automation as string) ?? undefined,
   }));
   return NextResponse.json({ results });
 }

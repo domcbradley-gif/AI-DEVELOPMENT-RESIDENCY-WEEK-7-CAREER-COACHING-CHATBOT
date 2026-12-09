@@ -175,6 +175,7 @@ async function main() {
   const WC = new Set([
     "Spend Time Sitting", "Spend Time Standing", "Spend Time Walking or Running",
     "Time Pressure", "Freedom to Make Decisions", "Contact With Others",
+    "Degree of Automation", "Importance of Repeating Same Tasks",
   ]);
   const wcByCode = new Map();
   for (const r of readCsv("work_context.csv")) {
@@ -201,6 +202,17 @@ async function main() {
     const co = v["Contact With Others"];
     if (co != null) out.push(co >= 4.0 ? "Lots of contact with people" : co >= 2.75 ? "A moderate amount of people contact" : "Often works independently");
     return out;
+  }
+  // Automation-exposure ESTIMATE from O*NET routine/automation signals + the
+  // outlook reports' framework (routine work is more exposed). Not a prediction.
+  function automationLabel(v) {
+    const da = v["Degree of Automation"];
+    const rt = v["Importance of Repeating Same Tasks"];
+    if (da == null && rt == null) return undefined;
+    const score = 0.6 * (da ?? rt ?? 0) + 0.4 * (rt ?? da ?? 0);
+    if (score >= 3.3) return "Higher \u2014 the work is fairly routine and automatable";
+    if (score >= 2.6) return "Moderate \u2014 a mix of routine and non-routine work";
+    return "Lower \u2014 varied, hands-on or non-routine work";
   }
 
   // Interests (RIASEC): top types by Occupational Interest score.
@@ -238,6 +250,8 @@ async function main() {
     const education = b && b.edu ? b.edu : zoneEdu;
     const experience = b && b.exp ? b.exp : undefined;
     const on_job_training = b && b.ojt ? b.ojt : undefined;
+    const automation = wcByCode.has(code) ? automationLabel(wcByCode.get(code)) : undefined;
+    const growth_pct = b && b.pct ? Number(b.pct) : undefined;
     const relatedRoles = related.get(code) ?? [];
     const work_context = wcByCode.has(code) ? workContextLabels(wcByCode.get(code)) : [];
     const search_text = [o.Title, o.Description, ...t, ...sk, ...at, ...intr].join(" ");
@@ -254,6 +268,8 @@ async function main() {
       on_job_training,
       related: relatedRoles,
       work_context,
+      automation,
+      growth_pct,
       median_wage,
       outlook,
       alt_titles: at,

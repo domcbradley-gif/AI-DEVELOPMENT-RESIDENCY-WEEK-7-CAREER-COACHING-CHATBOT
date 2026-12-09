@@ -75,6 +75,12 @@ export default function FactCard({ facts }: { facts: OccupationFacts }) {
           </ul>
         </div>
       )}
+      {facts.automation && (
+        <p className="automation-note">
+          <span className="automation-label">Automation exposure (estimate):</span>{" "}
+          {facts.automation}
+        </p>
+      )}
       <p className="factcard-note">Pay &amp; outlook: U.S. Bureau of Labor Statistics, 2025–35 projections</p>
     </section>
   );

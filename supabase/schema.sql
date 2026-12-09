@@ -15,6 +15,8 @@ create table if not exists occupations (
   on_job_training text,
   related      jsonb,
   work_context text[],
+  automation   text,
+  growth_pct   numeric,
   median_wage  numeric,
   outlook      text,
   alt_titles   text[] default '{}',

@@ -1160,3 +1160,14 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   .bridge-cols { grid-template-columns: 1fr; }
   .bridge-arrow { display: none; }
 }
+
+/* Automation-exposure estimate line on the fact card */
+.automation-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.automation-label {
+  font-weight: 700;
+  color: var(--text);
+}

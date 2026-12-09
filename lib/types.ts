@@ -15,6 +15,8 @@ export type Occupation = {
   altTitles?: string[];
   related?: Citation[]; // "careers like this" (O*NET related occupations)
   workContext?: string[]; // plain-language working-condition signals
+  automation?: string; // automation-exposure estimate
+  growthPct?: number;
 };
 
 export type Citation = { socCode: string; title: string };
@@ -30,6 +32,7 @@ export type OccupationFacts = {
   experience?: string;
   onJobTraining?: string;
   workContext?: string[];
+  automation?: string;
 };
 
 // Every answer is grounded (built only from retrieved O*NET context) or an

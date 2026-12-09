@@ -19,6 +19,7 @@ function facts(o: Occupation): OccupationFacts {
     experience: o.experience,
     onJobTraining: o.onJobTraining,
     workContext: o.workContext,
+    automation: o.automation,
   };
 }
 

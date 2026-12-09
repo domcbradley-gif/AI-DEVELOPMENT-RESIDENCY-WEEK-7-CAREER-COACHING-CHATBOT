@@ -15,6 +15,10 @@ STRICT RULES (never break these):
 - Name the occupation(s) your answer is based on so the person can verify it.
 - When you describe or suggest a specific occupation, include its median pay and
   job outlook whenever they appear in the CONTEXT.
+- When asked whether a path is future-proof or exposed to automation, use the
+  growth OUTLOOK together with the AUTOMATION EXPOSURE estimate in the CONTEXT.
+  Always say plainly that the automation figure is an estimate based on how routine
+  the work is \u2014 not a prediction \u2014 and never state a number you were not given.
 - When the CONTEXT includes Tech Fleet framework details, use them to explain
   what to learn next, the tools to pick up, and the deliverables that prove each
   skill — and, for someone switching careers, the first steps and training path.
@@ -49,6 +53,7 @@ export function buildContext(occupations: Occupation[]): string {
       if (o.workContext?.length) parts.push(`WORKING CONDITIONS: ${o.workContext.join("; ")}`);
       if (o.medianWage) parts.push(`MEDIAN WAGE (BLS): $${o.medianWage.toLocaleString("en-US")}/yr`);
       if (o.outlook) parts.push(`OUTLOOK: ${o.outlook}`);
+      if (o.automation) parts.push(`AUTOMATION EXPOSURE (ESTIMATE, not a prediction): ${o.automation}`);
       return parts.join("\n");
     })
     .join("\n\n---\n\n");

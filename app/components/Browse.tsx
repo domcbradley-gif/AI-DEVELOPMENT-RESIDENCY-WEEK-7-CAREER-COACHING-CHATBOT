@@ -10,6 +10,7 @@ export default function Browse() {
   const [education, setEducation] = useState("");
   const [experience, setExperience] = useState("");
   const [field, setField] = useState("");
+  const [sort, setSort] = useState("pay");
   const [results, setResults] = useState<OccupationFacts[] | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -20,7 +21,7 @@ export default function Browse() {
       const r = await fetch("/api/filter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ education, experience, field }),
+        body: JSON.stringify({ education, experience, field, sort }),
       });
       const j = (await r.json()) as { results?: OccupationFacts[] };
       setResults(j.results ?? []);
@@ -75,6 +76,14 @@ export default function Browse() {
           </select>
         </label>
 
+        <label className="filter">
+          <span>Sort by</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="pay">Highest pay</option>
+            <option value="growth">Fastest growing</option>
+          </select>
+        </label>
+
         <button type="submit" className="send" disabled={loading}>
           {loading ? "Finding…" : "Find careers"}
         </button>
@@ -93,7 +102,8 @@ export default function Browse() {
           <>
             <p className="results-count">
               {results.length} occupation{results.length > 1 ? "s" : ""}
-              {results.length === 24 ? "+" : ""} &middot; highest pay first
+              {results.length === 24 ? "+" : ""} &middot;{" "}
+              {sort === "growth" ? "fastest growing first" : "highest pay first"}
             </p>
             <div className="results">
               {results.map((r) => (
