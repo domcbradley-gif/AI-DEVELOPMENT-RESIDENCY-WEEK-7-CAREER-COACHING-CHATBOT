@@ -4,7 +4,7 @@ import OwlMark from "@/app/components/OwlMark";
 const USE_CASES = [
   {
     tag: "Explore a career",
-    q: "What does a UX designer do all day?",
+    q: "What does a wind turbine technician do all day?",
     note: "Real day-to-day tasks and skills, in plain language.",
   },
   {
@@ -19,7 +19,7 @@ const USE_CASES = [
   },
   {
     tag: "Plan how to break in",
-    q: "What do I learn to become a UX designer, and how do I prove it?",
+    q: "What do I learn to become a product manager, and how do I prove it?",
     note: "Skills to build and the work that proves them.",
   },
 ];
