@@ -933,3 +933,37 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   border-color: var(--primary);
   background: var(--surface-2);
 }
+
+/* "What fits me" interest picker */
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.interest {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.interest:hover { border-color: var(--primary); }
+.interest-on {
+  border-color: var(--primary);
+  background: var(--secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.interest-label { font-weight: 800; font-size: 0.98rem; }
+.interest-desc { font-size: 0.84rem; color: var(--muted); }
+.fit-go { margin: 4px 0 8px; }
+
+@media (max-width: 560px) {
+  .interest-grid { grid-template-columns: 1fr; }
+}
