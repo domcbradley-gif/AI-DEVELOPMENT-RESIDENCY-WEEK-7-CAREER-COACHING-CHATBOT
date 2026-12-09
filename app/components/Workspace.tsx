@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Chat from "@/app/components/Chat";
 import Browse from "@/app/components/Browse";
 import Fit from "@/app/components/Fit";
+import Bridge from "@/app/components/Bridge";
 
 export default function Workspace({
   launcher = false,
@@ -13,11 +14,11 @@ export default function Workspace({
 }: {
   launcher?: boolean;
   initialQ?: string;
-  initialTab?: "ask" | "browse" | "fit";
+  initialTab?: "ask" | "browse" | "fit" | "bridge";
 }) {
   const router = useRouter();
-  const [tab, setTab] = useState<"ask" | "browse" | "fit">(initialTab);
-  const go = (t: "ask" | "browse" | "fit") => (launcher ? router.push(`/app?tab=${t}`) : setTab(t));
+  const [tab, setTab] = useState<"ask" | "browse" | "fit" | "bridge">(initialTab);
+  const go = (t: "ask" | "browse" | "fit" | "bridge") => (launcher ? router.push(`/app?tab=${t}`) : setTab(t));
   return (
     <div className="workspace">
       <div className="tabs" role="tablist" aria-label="Quinn modes">
@@ -48,9 +49,26 @@ export default function Workspace({
         >
           What fits me
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "bridge"}
+          className={`tab ${tab === "bridge" ? "tab-active" : ""}`}
+          onClick={() => go("bridge")}
+        >
+          Switch fields
+        </button>
       </div>
       <div role="tabpanel">
-        {tab === "ask" ? <Chat launcher={launcher} initialQ={initialQ} /> : tab === "browse" ? <Browse /> : <Fit />}
+        {tab === "ask" ? (
+          <Chat launcher={launcher} initialQ={initialQ} />
+        ) : tab === "browse" ? (
+          <Browse />
+        ) : tab === "fit" ? (
+          <Fit />
+        ) : (
+          <Bridge />
+        )}
       </div>
     </div>
   );

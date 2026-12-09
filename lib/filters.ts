@@ -51,3 +51,27 @@ export const FIELD_OPTIONS = [
   { value: "51-", label: "Production" },
   { value: "53-", label: "Transportation" },
 ] as const;
+
+// Education ceiling ("how much training can you take on?") for What fits me.
+export const EDU_RANK: Record<string, number> = {
+  "No formal educational credential": 0,
+  "High school diploma or equivalent": 1,
+  "Some college, no degree": 2,
+  "Postsecondary nondegree award": 2,
+  "Associate's degree": 3,
+  "Bachelor's degree": 4,
+  "Master's degree": 5,
+  "Doctoral or professional degree": 6,
+};
+export const EDUCATION_CEILING = [
+  { value: "any", label: "Any amount of training", maxRank: 99 },
+  { value: "nocollege", label: "No college degree", maxRank: 2 },
+  { value: "associate", label: "Up to an Associate's", maxRank: 3 },
+  { value: "bachelor", label: "Up to a Bachelor's", maxRank: 4 },
+  { value: "master", label: "Up to a Master's", maxRank: 5 },
+] as const;
+export const EXPERIENCE_CEILING = [
+  { value: "any", label: "Any" },
+  { value: "none", label: "None yet" },
+  { value: "under5", label: "Up to 5 years" },
+] as const;
