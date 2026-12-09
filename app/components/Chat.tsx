@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import type { FormEvent } from "react";
 import type { ChatResponse, Citation, OccupationFacts } from "@/lib/types";
@@ -16,6 +17,8 @@ type Msg = {
   comparison?: OccupationFacts[];
   relatedRoles?: Citation[];
 };
+
+type SavedChat = { id: number; title: string; when: string; messages: Msg[] };
 
 const EXAMPLES = [
   { cat: "Day-to-day", q: "What does a UX designer do all day?" },
@@ -106,10 +109,12 @@ function MarkdownLite({ text }: { text: string }) {
   return <div className="answer">{blocks}</div>;
 }
 
-export default function Chat() {
+export default function Chat({ launcher = false, initialQ }: { launcher?: boolean; initialQ?: string }) {
+  const router = useRouter();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState<SavedChat[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -117,9 +122,30 @@ export default function Chat() {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, loading]);
 
+  const ranInitial = useRef(false);
+  useEffect(() => {
+    if (!launcher && initialQ && !ranInitial.current) {
+      ranInitial.current = true;
+      send(initialQ);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialQ, launcher]);
+
+  useEffect(() => {
+    if (launcher) return;
+    try {
+      const raw = window.localStorage.getItem("quinn_saved_chats");
+      if (raw) setSaved(JSON.parse(raw) as SavedChat[]);
+    } catch {}
+  }, [launcher]);
+
   async function send(text: string) {
     const q = text.trim();
     if (!q || loading) return;
+    if (launcher) {
+      router.push(`/app?q=${encodeURIComponent(q)}`);
+      return;
+    }
     setMessages((m) => [...m, { role: "user", text: q }]);
     setInput("");
     setLoading(true);
@@ -156,6 +182,49 @@ export default function Chat() {
     }
   }
 
+  function persistSaved(next: SavedChat[]) {
+    setSaved(next);
+    try {
+      window.localStorage.setItem("quinn_saved_chats", JSON.stringify(next));
+    } catch {}
+  }
+  function saveCurrent() {
+    if (messages.length === 0) return;
+    const firstUser = messages.find((m) => m.role === "user");
+    const title = (firstUser?.text ?? "Saved chat").slice(0, 60);
+    const entry: SavedChat = {
+      id: Date.now(),
+      title,
+      when: new Date().toLocaleString(),
+      messages,
+    };
+    persistSaved([entry, ...saved].slice(0, 20));
+  }
+  function openChat(id: number) {
+    const e = saved.find((s) => s.id === id);
+    if (e) setMessages(e.messages);
+  }
+  function removeChat(id: number) {
+    persistSaved(saved.filter((s) => s.id !== id));
+  }
+  function newChat() {
+    setMessages([]);
+    setInput("");
+  }
+  function downloadTranscript() {
+    if (messages.length === 0) return;
+    const md = messages
+      .map((m) => `**${m.role === "user" ? "You" : "Quinn"}:** ${m.text}`)
+      .join("\n\n");
+    const blob = new Blob([`# Quinn chat\n\n${md}\n`], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "quinn-chat.md";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     send(input);
@@ -163,6 +232,47 @@ export default function Chat() {
 
   return (
     <div className="chat">
+      {!launcher && (
+        <div className="chat-toolbar">
+          <button type="button" className="tool-btn" onClick={newChat} disabled={messages.length === 0}>
+            New
+          </button>
+          <button type="button" className="tool-btn" onClick={saveCurrent} disabled={messages.length === 0}>
+            Save
+          </button>
+          <button
+            type="button"
+            className="tool-btn"
+            onClick={downloadTranscript}
+            disabled={messages.length === 0}
+          >
+            Download
+          </button>
+          {saved.length > 0 && (
+            <details className="saved-menu">
+              <summary>Saved ({saved.length})</summary>
+              <ul>
+                {saved.map((sc) => (
+                  <li key={sc.id}>
+                    <button type="button" className="saved-open" onClick={() => openChat(sc.id)}>
+                      <span className="saved-title">{sc.title}</span>
+                      <span className="saved-when">{sc.when}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="saved-del"
+                      aria-label="Delete saved chat"
+                      onClick={() => removeChat(sc.id)}
+                    >
+                      &times;
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      )}
       <div
         className="transcript"
         role="log"

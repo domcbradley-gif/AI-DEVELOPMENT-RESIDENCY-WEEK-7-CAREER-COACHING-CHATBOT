@@ -1,12 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Chat from "@/app/components/Chat";
 import Browse from "@/app/components/Browse";
 import Fit from "@/app/components/Fit";
 
-export default function Workspace() {
-  const [tab, setTab] = useState<"ask" | "browse" | "fit">("ask");
+export default function Workspace({
+  launcher = false,
+  initialQ,
+  initialTab = "ask",
+}: {
+  launcher?: boolean;
+  initialQ?: string;
+  initialTab?: "ask" | "browse" | "fit";
+}) {
+  const router = useRouter();
+  const [tab, setTab] = useState<"ask" | "browse" | "fit">(initialTab);
+  const go = (t: "ask" | "browse" | "fit") => (launcher ? router.push(`/app?tab=${t}`) : setTab(t));
   return (
     <div className="workspace">
       <div className="tabs" role="tablist" aria-label="Quinn modes">
@@ -15,7 +26,7 @@ export default function Workspace() {
           role="tab"
           aria-selected={tab === "ask"}
           className={`tab ${tab === "ask" ? "tab-active" : ""}`}
-          onClick={() => setTab("ask")}
+          onClick={() => go("ask")}
         >
           Ask Quinn
         </button>
@@ -24,7 +35,7 @@ export default function Workspace() {
           role="tab"
           aria-selected={tab === "browse"}
           className={`tab ${tab === "browse" ? "tab-active" : ""}`}
-          onClick={() => setTab("browse")}
+          onClick={() => go("browse")}
         >
           Find careers
         </button>
@@ -33,13 +44,13 @@ export default function Workspace() {
           role="tab"
           aria-selected={tab === "fit"}
           className={`tab ${tab === "fit" ? "tab-active" : ""}`}
-          onClick={() => setTab("fit")}
+          onClick={() => go("fit")}
         >
           What fits me
         </button>
       </div>
       <div role="tabpanel">
-        {tab === "ask" ? <Chat /> : tab === "browse" ? <Browse /> : <Fit />}
+        {tab === "ask" ? <Chat launcher={launcher} initialQ={initialQ} /> : tab === "browse" ? <Browse /> : <Fit />}
       </div>
     </div>
   );

@@ -63,7 +63,7 @@ export default function Home() {
             <span className="tagline">career coach</span>
           </div>
         </div>
-        <a href="#demo" className="nav-cta">Ask Quinn</a>
+        <a href="/app" className="nav-cta">Ask Quinn</a>
       </nav>
 
       <section className="hero">
@@ -81,7 +81,7 @@ export default function Home() {
           <li>Only U.S. Department of Labor data &mdash; never the open web</li>
           <li>Says &ldquo;I don&apos;t have that&rdquo; instead of making things up</li>
         </ul>
-        <a href="#demo" className="cta">Ask Quinn &mdash; it&apos;s free</a>
+        <a href="/app" className="cta">Ask Quinn &mdash; it&apos;s free</a>
 
         </div>
 
@@ -92,7 +92,7 @@ export default function Home() {
             <span></span>
           </div>
           <div className="demo-body">
-            <Workspace />
+            <Workspace launcher />
           </div>
         </div>
       </section>
