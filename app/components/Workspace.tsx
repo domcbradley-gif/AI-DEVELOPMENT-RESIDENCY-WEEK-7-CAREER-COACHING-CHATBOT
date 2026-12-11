@@ -6,12 +6,16 @@ import Chat from "@/app/components/Chat";
 import Browse from "@/app/components/Browse";
 import Fit from "@/app/components/Fit";
 import Bridge from "@/app/components/Bridge";
+import Plan from "@/app/components/Plan";
 
-const MODE_TITLE: Record<"ask" | "browse" | "fit" | "bridge", string> = {
+type Tab = "ask" | "browse" | "fit" | "bridge" | "plan";
+
+const MODE_TITLE: Record<Tab, string> = {
   ask: "Ask a career question",
   browse: "Find careers by filter",
   fit: "See what fits you",
   bridge: "Switch to a new field",
+  plan: "My plan",
 };
 
 export default function Workspace({
@@ -21,11 +25,11 @@ export default function Workspace({
 }: {
   launcher?: boolean;
   initialQ?: string;
-  initialTab?: "ask" | "browse" | "fit" | "bridge";
+  initialTab?: Tab;
 }) {
   const router = useRouter();
-  const [tab, setTab] = useState<"ask" | "browse" | "fit" | "bridge">(initialTab);
-  const go = (t: "ask" | "browse" | "fit" | "bridge") => (launcher ? router.push(`/app?tab=${t}`) : setTab(t));
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const go = (t: Tab) => (launcher ? router.push(`/app?tab=${t}`) : setTab(t));
   return (
     <div className="workspace">
       {!launcher && <h1 className="ws-title">Explore careers with Quinn</h1>}
@@ -66,6 +70,17 @@ export default function Workspace({
         >
           Switch fields
         </button>
+        {!launcher && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "plan"}
+            className={`tab ${tab === "plan" ? "tab-active" : ""}`}
+            onClick={() => go("plan")}
+          >
+            My plan
+          </button>
+        )}
       </div>
       <div role="tabpanel">
         {!launcher && <h2 className="ws-mode">{MODE_TITLE[tab]}</h2>}
@@ -75,8 +90,10 @@ export default function Workspace({
           <Browse />
         ) : tab === "fit" ? (
           <Fit />
-        ) : (
+        ) : tab === "bridge" ? (
           <Bridge />
+        ) : (
+          <Plan />
         )}
       </div>
     </div>

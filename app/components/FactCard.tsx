@@ -1,4 +1,5 @@
 import type { OccupationFacts } from "@/lib/types";
+import AddCareerButton from "@/app/components/AddCareerButton";
 
 // Pull a direction + concise label out of the BLS outlook sentence so the
 // fact card can colour it and keep it short.
@@ -13,7 +14,7 @@ function parseOutlook(s?: string) {
   return { pctStr, label, dir };
 }
 
-export default function FactCard({ facts }: { facts: OccupationFacts }) {
+export default function FactCard({ facts, hideAdd = false }: { facts: OccupationFacts; hideAdd?: boolean }) {
   const hasWage = typeof facts.medianWage === "number";
   const ol = parseOutlook(facts.outlook);
   const hasEdu = !!facts.education;
@@ -82,6 +83,7 @@ export default function FactCard({ facts }: { facts: OccupationFacts }) {
         </p>
       )}
       <p className="factcard-note">Pay &amp; outlook: U.S. Bureau of Labor Statistics, 2025–35 projections</p>
+      {!hideAdd && <AddCareerButton facts={facts} />}
     </section>
   );
 }

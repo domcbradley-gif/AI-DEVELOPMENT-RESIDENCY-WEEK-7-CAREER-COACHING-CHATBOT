@@ -33,6 +33,21 @@ const DATA = data as {
 const SKILL_GUIDES: Record<string, SkillGuide> = DATA.skillGuides ?? {};
 export const TECHFLEET_SOURCE = DATA.source;
 
+// Look up the free/low-cost build + prove guide for a single skill by name.
+export function getSkillGuide(name: string): SkillGuide | null {
+  if (!name) return null;
+  const want = name.trim().toLowerCase();
+  for (const key of Object.keys(SKILL_GUIDES)) {
+    if (key.toLowerCase() === want) return SKILL_GUIDES[key];
+  }
+  // loose contains match as a fallback
+  for (const key of Object.keys(SKILL_GUIDES)) {
+    const k = key.toLowerCase();
+    if (k.includes(want) || want.includes(k)) return SKILL_GUIDES[key];
+  }
+  return null;
+}
+
 // alias (lowercased role title / other titles) -> role, longest alias first
 const INDEX: { alias: string; role: TechFleetRole }[] = [];
 // Everyday phrasings (incl. the transition-guide field names) per role slug.

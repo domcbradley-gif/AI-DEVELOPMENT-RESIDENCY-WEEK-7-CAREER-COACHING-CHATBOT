@@ -7,7 +7,9 @@ type SP = { q?: string; tab?: string };
 export default async function AppPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const tab =
-    sp.tab === "browse" || sp.tab === "fit" || sp.tab === "bridge" ? sp.tab : "ask";
+    sp.tab === "browse" || sp.tab === "fit" || sp.tab === "bridge" || sp.tab === "plan"
+      ? sp.tab
+      : "ask";
   return (
     <main className="app-page">
       <header className="app-nav">

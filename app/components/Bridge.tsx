@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { OccupationFacts } from "@/lib/types";
 import FactCard from "@/app/components/FactCard";
+import AddSkillButton from "@/app/components/AddSkillButton";
 
 type BridgeResult = {
   current?: { socCode: string; title: string };
@@ -108,7 +109,10 @@ export default function Bridge() {
                 <span className="conditions-label">Skills to build ({res.toBuild?.length ?? 0})</span>
                 <ul className="skill-list build">
                   {(res.toBuild ?? []).map((s, i) => (
-                    <li key={i}>{s}</li>
+                    <li key={i} className="skill-row">
+                      <span>{s}</span>
+                      <AddSkillButton name={s} />
+                    </li>
                   ))}
                 </ul>
               </div>
