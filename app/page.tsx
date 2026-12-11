@@ -68,20 +68,17 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-copy">
-        <p className="eyebrow">Grounded in U.S. government data &middot; cites every answer</p>
         <h1>Find a career that fits &mdash; with answers you can trust.</h1>
         <p className="hero-sub">
-          Quinn tells you what a job really involves, what it pays, whether it&apos;s
-          growing, and how to break in &mdash; in plain language, drawn only from U.S.
-          government data. It names the job behind every answer and says &ldquo;I don&apos;t
-          have that&rdquo; instead of guessing.
+          What a job involves, what it pays, whether it&apos;s growing, and how to break
+          in &mdash; in plain language, drawn only from U.S. government data.
         </p>
         <ul className="hero-promises">
           <li>Cites the occupation behind every answer</li>
           <li>Only U.S. Department of Labor data &mdash; never the open web</li>
           <li>Says &ldquo;I don&apos;t have that&rdquo; instead of making things up</li>
         </ul>
-        <a href="/app" className="cta">Ask Quinn &mdash; it&apos;s free</a>
+        <a href="/app" className="cta">Ask Quinn</a>
 
         </div>
 
@@ -163,14 +160,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      <footer className="site-footer">
-        <p>
-          Quinn is a closed system: it answers only from the trusted datasets above,
-          never the open internet. It won&apos;t guess &mdash; if it doesn&apos;t have an
-          answer, it says so.
-        </p>
-      </footer>
     </main>
   );
 }

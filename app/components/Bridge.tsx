@@ -40,9 +40,8 @@ export default function Bridge() {
   return (
     <div className="bridge">
       <p className="browse-lead">
-        Moving into a new field? Tell me the role you&apos;re coming from and the one
-        you&apos;re aiming for, and I&apos;ll show which of your skills carry over and which
-        to build. Grounded in O*NET.
+        Tell me the role you&apos;re coming from and the one you&apos;re aiming for.
+        I&apos;ll show which skills carry over and which to build.
       </p>
 
       <form className="bridge-form" onSubmit={go}>

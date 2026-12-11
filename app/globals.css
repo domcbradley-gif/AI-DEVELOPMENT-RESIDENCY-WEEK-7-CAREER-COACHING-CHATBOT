@@ -190,9 +190,7 @@ body {
   transition: border-color 0.15s, background 0.15s, transform 0.1s;
 }
 .example-cat {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
   font-weight: 800;
   color: var(--accent-text);
 }
@@ -291,9 +289,7 @@ body {
   gap: 14px;
 }
 .fact dt {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.78rem;
   color: var(--muted);
   font-weight: 700;
   margin-bottom: 3px;
@@ -349,9 +345,7 @@ body {
   border-top: 1px solid var(--line);
 }
 .sources-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
   color: var(--muted);
   font-weight: 700;
 }
@@ -584,10 +578,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: var(--muted);
 }
 .filter select {
@@ -771,14 +763,14 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 .section h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
-  text-align: center;
+  text-align: left;
   margin: 0 0 8px;
 }
 .section-lead {
-  text-align: center;
+  text-align: left;
   color: var(--muted);
   max-width: 58ch;
-  margin: 0 auto 28px;
+  margin: 0 0 28px;
 }
 
 /* how it works */
@@ -819,9 +811,7 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   padding: 18px;
 }
 .usecase-tag {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--accent-text);
 }
@@ -854,7 +844,7 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 }
 .trust-card h3 { font-size: 1rem; margin: 0 0 4px; }
 .trust-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
-.sources-head { text-align: center; margin: 44px 0 0; font-size: 1.15rem; }
+.sources-head { text-align: left; margin: 44px 0 0; font-size: 1.15rem; }
 .source-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -866,7 +856,7 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 12px;
-  text-align: center;
+  text-align: left;
 }
 .source-name {
   font-weight: 800;
@@ -883,10 +873,9 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   .hero {
     grid-template-columns: 1fr;
     gap: 28px;
-    text-align: center;
+    text-align: left;
     max-width: 620px;
   }
-  .hero-promises { align-items: center; }
 }
 @media (max-width: 680px) {
   .steps,
@@ -903,9 +892,7 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   border-top: 1px solid var(--line);
 }
 .related-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
   color: var(--muted);
   font-weight: 700;
 }
@@ -975,9 +962,7 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
   border-top: 1px solid var(--line);
 }
 .conditions-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.78rem;
   color: var(--muted);
   font-weight: 700;
 }
@@ -1170,4 +1155,24 @@ h1, h2, h3, .brand-name, .source-name, .step-n {
 .automation-label {
   font-weight: 700;
   color: var(--text);
+}
+
+
+/* ---- IA: app-page heading ladder (H1 > H2 > fact-card H3) ---- */
+.ws-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 4px 0 2px;
+}
+.ws-mode {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+/* make "Careers like this" chips visibly actionable */
+.related-chip::after {
+  content: " \203A";
+  color: var(--primary);
+  font-weight: 800;
 }

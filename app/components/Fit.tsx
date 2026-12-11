@@ -40,9 +40,8 @@ export default function Fit() {
   return (
     <div className="fit">
       <p className="browse-lead">
-        Pick what you enjoy (up to 3), then set what&apos;s realistic for you, and I&apos;ll
-        show occupations whose day-to-day work tends to match &mdash; ranked by fit.
-        Grounded in O*NET interest data, not a personality test.
+        Pick what you enjoy (up to 3), then set what&apos;s realistic. I&apos;ll show
+        occupations whose day-to-day tends to match &mdash; best fit first.
       </p>
 
       <div className="interest-grid" role="group" aria-label="What you enjoy">

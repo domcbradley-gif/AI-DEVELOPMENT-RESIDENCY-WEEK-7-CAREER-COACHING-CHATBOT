@@ -232,22 +232,21 @@ export default function Chat({ launcher = false, initialQ }: { launcher?: boolea
 
   return (
     <div className="chat">
-      {!launcher && (
+      {!launcher && (messages.length > 0 || saved.length > 0) && (
         <div className="chat-toolbar">
-          <button type="button" className="tool-btn" onClick={newChat} disabled={messages.length === 0}>
-            New
-          </button>
-          <button type="button" className="tool-btn" onClick={saveCurrent} disabled={messages.length === 0}>
-            Save
-          </button>
-          <button
-            type="button"
-            className="tool-btn"
-            onClick={downloadTranscript}
-            disabled={messages.length === 0}
-          >
-            Download
-          </button>
+          {messages.length > 0 && (
+            <>
+              <button type="button" className="tool-btn" onClick={newChat}>
+                New
+              </button>
+              <button type="button" className="tool-btn" onClick={saveCurrent}>
+                Save
+              </button>
+              <button type="button" className="tool-btn" onClick={downloadTranscript}>
+                Download
+              </button>
+            </>
+          )}
           {saved.length > 0 && (
             <details className="saved-menu">
               <summary>Saved ({saved.length})</summary>
@@ -281,10 +280,7 @@ export default function Chat({ launcher = false, initialQ }: { launcher?: boolea
       >
         {messages.length === 0 && !loading && (
           <div className="empty">
-            <p className="empty-lead">
-              Ask what a job involves, the skills and education, the pay, whether it&apos;s
-              growing, or how to break in &mdash; you can even compare two roles. Try one:
-            </p>
+            <p className="empty-lead">Try one, or type your own question:</p>
             <ul className="examples">
               {EXAMPLES.map((ex) => (
                 <li key={ex.q}>

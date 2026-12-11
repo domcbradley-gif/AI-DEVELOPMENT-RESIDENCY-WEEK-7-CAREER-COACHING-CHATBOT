@@ -7,6 +7,13 @@ import Browse from "@/app/components/Browse";
 import Fit from "@/app/components/Fit";
 import Bridge from "@/app/components/Bridge";
 
+const MODE_TITLE: Record<"ask" | "browse" | "fit" | "bridge", string> = {
+  ask: "Ask a career question",
+  browse: "Find careers by filter",
+  fit: "See what fits you",
+  bridge: "Switch to a new field",
+};
+
 export default function Workspace({
   launcher = false,
   initialQ,
@@ -21,6 +28,7 @@ export default function Workspace({
   const go = (t: "ask" | "browse" | "fit" | "bridge") => (launcher ? router.push(`/app?tab=${t}`) : setTab(t));
   return (
     <div className="workspace">
+      {!launcher && <h1 className="ws-title">Explore careers with Quinn</h1>}
       <div className="tabs" role="tablist" aria-label="Quinn modes">
         <button
           type="button"
@@ -60,6 +68,7 @@ export default function Workspace({
         </button>
       </div>
       <div role="tabpanel">
+        {!launcher && <h2 className="ws-mode">{MODE_TITLE[tab]}</h2>}
         {tab === "ask" ? (
           <Chat launcher={launcher} initialQ={initialQ} />
         ) : tab === "browse" ? (

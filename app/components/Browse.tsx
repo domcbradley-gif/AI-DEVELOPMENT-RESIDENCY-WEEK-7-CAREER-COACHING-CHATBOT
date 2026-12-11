@@ -35,8 +35,8 @@ export default function Browse() {
   return (
     <div className="browse">
       <p className="browse-lead">
-        Set what matters to you and I&apos;ll list real occupations from the data &mdash;
-        with pay, outlook, education, and experience. All grounded; nothing invented.
+        Set what matters and I&apos;ll list real occupations &mdash; pay, outlook,
+        education, and experience.
       </p>
 
       <form className="filters" onSubmit={find}>
@@ -115,8 +115,8 @@ export default function Browse() {
       </div>
 
       <p className="browse-note">
-        A remote/flexibility filter and an industry filter aren&apos;t here yet &mdash;
-        O*NET doesn&apos;t have trustworthy data for those, and Quinn won&apos;t guess.
+        No remote or industry filter yet &mdash; O*NET doesn&apos;t have reliable data for
+        those.
       </p>
     </div>
   );
